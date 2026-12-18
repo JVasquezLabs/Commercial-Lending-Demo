@@ -1,5 +1,4 @@
-import { Eye, ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Eye } from 'lucide-react'
 import { STEPS, stepOf } from '@/state/flow'
 import { motion, AnimatePresence } from 'framer-motion'
 import SourceBadge, { sourceKey } from './SourceBadge'
@@ -123,7 +122,7 @@ export function FileSummary({ counts, total, audience = 'borrower' }) {
  * Lender-side panel: what underwriting can already see, live, at the
  * borrower's current step. Borrowers don't see this in a real deployment.
  */
-export default function AppFile({ showLink = true }) {
+export default function AppFile() {
   const { sections, counts, total } = useApplicationFile()
   const { state } = useStore()
   const step = stepOf(state.screen)
@@ -183,11 +182,6 @@ export default function AppFile({ showLink = true }) {
             <SourceBadge source="provided" />
           </div>
         </>
-      )}
-      {showLink && (
-        <Link to="/lender" className="flex items-center justify-between rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-ink transition hover:border-brand-300 hover:bg-brand-50/40">
-          Open full underwriter view <ArrowRight className="h-4 w-4 text-brand-600" />
-        </Link>
       )}
       </div>
     </div>

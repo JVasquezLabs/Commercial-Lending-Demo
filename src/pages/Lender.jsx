@@ -174,7 +174,7 @@ export default function Lender() {
               </div>
 
               <aside className="h-fit lg:sticky lg:top-20">
-                <AppFile showLink={false} />
+                <AppFile />
               </aside>
             </div>
           </>
