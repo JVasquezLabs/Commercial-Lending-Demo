@@ -5,7 +5,7 @@ import AppShell from '@/components/app/AppShell'
 import { useStore } from '@/state/store'
 import { SCENARIOS } from '@/scenarios'
 import Overview from '@/screens/Overview'
-import { Role, Phone, Identity } from '@/screens/Identity'
+import { Phone, Identity } from '@/screens/Identity'
 import { BusinessSearch, BusinessConfirm, Needs } from '@/screens/Business'
 import { Bank, BankSummary, Questions } from '@/screens/Banking'
 import Documents from '@/screens/Documents'
@@ -13,7 +13,7 @@ import { Review, Decision, Funding } from '@/screens/Decision'
 
 const SCREEN_COMPONENTS = {
   overview: Overview,
-  role: Role,
+  role: Phone, // older saved demos may still point at the removed role screen
   phone: Phone,
   identity: Identity,
   business: BusinessSearch,

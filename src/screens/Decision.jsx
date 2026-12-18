@@ -17,7 +17,9 @@ import { cn } from '@/lib/utils'
 export function Review() {
   const { state, firstName, next, patch } = useStore()
   const [consent, setConsent] = useState(state.creditConsent)
+  const [tcpa, setTcpa] = useState(state.tcpaConsent)
   const [running, setRunning] = useState(false)
+  const phone = state.identity?.fields.phone.value
   const { counts, total } = useApplicationFile()
 
   if (running) {
@@ -35,7 +37,7 @@ export function Review() {
             { label: 'Applying eligibility rules', detail: 'Time in business, revenue, credit, returned items', ms: 1000 },
             { label: 'Sizing and pricing offers', detail: 'Term loan, working capital, line of credit', ms: 1000 },
           ]}
-          onDone={() => next({ creditConsent: true, decisionReady: true })}
+          onDone={() => next({ creditConsent: true, tcpaConsent: tcpa, decisionReady: true })}
         />
       </Screen>
     )
@@ -60,6 +62,18 @@ export function Review() {
           </span>
         </label>
         <DemoHint>No credit check happens. A synthetic credit profile is used for this scenario.</DemoHint>
+      </Card>
+      <Card className="space-y-3">
+        <p className="text-sm font-semibold text-ink">Stay in the loop <span className="font-normal text-ink-muted">(optional)</span></p>
+        <label className="flex cursor-pointer gap-3">
+          <input type="checkbox" checked={tcpa} onChange={(e) => { setTcpa(e.target.checked); patch({ tcpaConsent: e.target.checked }) }} className="mt-1 h-4 w-4 shrink-0 accent-[#3B5FE6]" />
+          <span className="text-sm leading-relaxed text-ink">
+            Text or call me at <span className="font-semibold tabular">{phone}</span> about my application and offers.
+          </span>
+        </label>
+        <p className="text-xs leading-relaxed text-ink-muted">
+          By checking this box, you agree that Commercial Lending Demo and its lending partners may contact you at this number, including by autodialed or prerecorded calls and texts. Consent isn’t required to get financing. Msg & data rates may apply. Reply STOP to opt out anytime. We never sell your data.
+        </p>
       </Card>
       <Actions>
         <PrimaryButton disabled={!consent} onClick={() => setRunning(true)}>See my offers</PrimaryButton>

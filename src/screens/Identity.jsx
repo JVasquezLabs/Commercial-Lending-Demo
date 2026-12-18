@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { BadgeCheck, Briefcase, UserCheck, UserX, Smartphone, MessageSquareText } from 'lucide-react'
+import { BadgeCheck, Smartphone, MessageSquareText, Timer, ShieldCheck, BellOff, Lock } from 'lucide-react'
 import { Screen, ScreenHeader, Actions, PrimaryButton, Card } from '@/components/app/Screen'
 import DemoHint from '@/components/app/DemoHint'
 import Processing from '@/components/app/Processing'
@@ -11,47 +10,6 @@ import { identityFields, IDENTITY_LABELS } from '@/state/fields'
 import { formatPhone } from '@/lib/format'
 
 const DEMO_CODE = '123456'
-
-// ── Role ──────────────────────────────────────────────────────────────────────
-export function Role() {
-  const { state, next } = useStore()
-  const [role, setRole] = useState(state.role)
-  const options = [
-    { value: 'owner', icon: UserCheck, label: 'I’m an owner', hint: 'You own part of the business.' },
-    { value: 'representative', icon: Briefcase, label: 'I’m an authorized representative', hint: 'For example, a CFO or controller. We’ll ask an owner to consent.' },
-    { value: 'neither', icon: UserX, label: 'Neither', hint: 'You’re exploring on someone else’s behalf.' },
-  ]
-  return (
-    <Screen>
-      <ScreenHeader eyebrow="Step 1 · You" title="First, what’s your role at the business?">
-        Only owners and authorized representatives can apply for business financing.
-      </ScreenHeader>
-      <div className="space-y-3" role="radiogroup">
-        {options.map(({ value, icon: Icon, label, hint }) => (
-          <button key={value} type="button" role="radio" aria-checked={role === value} data-selected={role === value} onClick={() => setRole(value)} className="choice">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-ink-soft"><Icon className="h-5 w-5" /></span>
-            <span>
-              <span className="block font-semibold text-ink">{label}</span>
-              <span className="block text-sm text-ink-muted">{hint}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-      <AnimatePresence>
-        {role === 'neither' && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
-            <Card className="border-amber-200 bg-amber-50/60 text-sm leading-relaxed text-amber-900">
-              An owner or authorized representative needs to start the application. You can share this page with them. It takes about 5 minutes.
-            </Card>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <Actions>
-        <PrimaryButton disabled={!role || role === 'neither'} onClick={() => next({ role })}>Continue</PrimaryButton>
-      </Actions>
-    </Screen>
-  )
-}
 
 // ── Phone + SMS code ──────────────────────────────────────────────────────────
 export function Phone() {
@@ -88,9 +46,13 @@ export function Phone() {
     <Screen>
       {stage === 'enter' ? (
         <>
-          <ScreenHeader eyebrow="Step 1 · You" title="What’s your mobile number?">
-            We’ll text you a code. Your number also lets us securely look up your identity, so you don’t have to type in your name, address or date of birth.
+          <ScreenHeader eyebrow="Step 1 · You" title="Start with your mobile number">
+            One number replaces a page of forms. We use it to verify you and pull your details securely, so there’s no name, address or date of birth to type.
           </ScreenHeader>
+          <div className="flex items-center gap-3 rounded-2xl bg-brand-50 px-4 py-3.5 ring-1 ring-brand-100">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white shadow-sm"><Timer className="h-4 w-4 text-brand-600" /></span>
+            <p className="text-sm leading-snug text-brand-900"><span className="font-semibold">Saves about 10 minutes.</span> Most of your application fills itself in from here.</p>
+          </div>
           <Card className="space-y-4">
             <label className="block space-y-2">
               <span className="text-sm font-medium text-ink">Mobile number</span>
@@ -108,7 +70,18 @@ export function Phone() {
             </label>
             <DemoHint>A fictional 555 number is prefilled. Any 10 digits work. No text is actually sent.</DemoHint>
           </Card>
-          <Actions note="Message and data rates may apply. (Not in this demo.)">
+          <ul className="grid gap-2.5 sm:grid-cols-3">
+            {[
+              { icon: ShieldCheck, text: 'Used only to verify it’s you' },
+              { icon: BellOff, text: 'No calls or texts without your OK' },
+              { icon: Lock, text: 'We never sell your data' },
+            ].map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-2.5 rounded-xl bg-white px-3.5 py-3 text-[13px] font-medium text-ink-soft ring-1 ring-slate-200">
+                <Icon className="h-4 w-4 shrink-0 text-verified" />{text}
+              </li>
+            ))}
+          </ul>
+          <Actions note="We’ll send one verification text. Msg & data rates may apply.">
             <PrimaryButton disabled={digits.length !== 10} loading={busy} onClick={send}>Text me a code</PrimaryButton>
           </Actions>
         </>

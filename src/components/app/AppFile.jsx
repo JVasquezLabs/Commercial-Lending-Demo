@@ -20,7 +20,8 @@ export function useApplicationFile() {
       rows: [
         row('Name', `${f.firstName.value} ${f.lastName.value}`, f.lastName.source === 'provided' || f.firstName.source === 'provided' ? 'provided' : 'verified', f.firstName.via),
         ...['dob', 'phone', 'email', 'address'].map((k) => row(IDENTITY_LABELS[k], f[k].value, f[k].source, f[k].via)),
-        row('Role', state.role === 'owner' ? `Owner (${scenario.applicant.ownershipPct}%)` : 'Authorized representative', 'provided', 'You'),
+        row('Role', `Owner (${scenario.applicant.ownershipPct}%)`, 'verified', 'Ownership registry'),
+        ...(state.decisionReady ? [row('Contact consent (TCPA)', state.tcpaConsent ? 'Given' : 'Not given', 'provided', 'You')] : []),
       ],
     })
   }

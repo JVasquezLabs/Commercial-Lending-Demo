@@ -10,7 +10,6 @@ export const STEPS = [
 
 export const SCREENS = [
   { id: 'overview', step: -1 },
-  { id: 'role', step: 0 },
   { id: 'phone', step: 0 },
   { id: 'identity', step: 0 },
   { id: 'business', step: 1 },

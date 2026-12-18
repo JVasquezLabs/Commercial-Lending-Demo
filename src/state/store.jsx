@@ -27,7 +27,8 @@ export function initialState(scenarioId = DEFAULT_SCENARIO, fast = false, bankMo
     screen: 'overview',
     fast,
     bankMode, // 'simulated' | 'plaid'
-    role: null,
+    role: 'owner', // applicants are assumed to be owners; ownership is confirmed against the registry
+    tcpaConsent: false,
     phoneVerified: false,
     identity: null, // { fields, confirmed }
     business: null, // { fields, confirmed }
@@ -97,8 +98,6 @@ function prevScreen(state) {
 function completeScreen(state, id) {
   const s = getScenario(state.scenarioId)
   switch (id) {
-    case 'role':
-      return { ...state, role: 'owner' }
     case 'phone':
       return { ...state, phoneVerified: true }
     case 'identity':

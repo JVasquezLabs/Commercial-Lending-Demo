@@ -79,7 +79,7 @@ export default function Lender() {
                 <span className={cn('inline-flex rounded-full px-2.5 py-1 text-xs font-semibold', STATUS[decision.status].cls)}>{STATUS[decision.status].label}</span>
                 <h1 className="text-2xl font-semibold tracking-tight text-ink">{scenario.business.legalName}</h1>
                 <p className="text-sm text-ink-muted">
-                  {scenario.business.industry} · {tenureLabel(monthsInBusiness)} · {state.identity.fields.firstName.value} {state.identity.fields.lastName.value} ({state.role === 'owner' ? `owner, ${scenario.applicant.ownershipPct}%` : 'authorized representative'})
+                  {scenario.business.industry} · {tenureLabel(monthsInBusiness)} · {state.identity.fields.firstName.value} {state.identity.fields.lastName.value} (owner, {scenario.applicant.ownershipPct}%) · Contact consent (TCPA): {state.tcpaConsent ? 'given' : 'not given'}
                 </p>
               </div>
               <div className="flex gap-6 text-right">
