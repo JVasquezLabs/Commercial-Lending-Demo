@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { CheckCircle2, AlertTriangle, XCircle, ShieldCheck, ChevronDown, Star, ArrowUpRight, PenLine, Landmark, CalendarClock, PartyPopper, ClipboardList } from 'lucide-react'
+import { CheckCircle2, AlertTriangle, XCircle, ShieldCheck, ChevronDown, Star, ArrowUpRight, PenLine, Landmark, CalendarClock, PartyPopper, ClipboardList, BriefcaseBusiness } from 'lucide-react'
 import { Screen, ScreenHeader, Actions, PrimaryButton, Card } from '@/components/app/Screen'
 import DemoHint from '@/components/app/DemoHint'
 import Processing from '@/components/app/Processing'
@@ -372,10 +372,10 @@ export function Funding() {
           <div><p className="text-[11px] text-ink-muted">{offer.revolving ? 'If fully drawn' : 'Monthly payment'}</p><p className="text-sm font-semibold tabular">{money(t.payment)}</p></div>
           <div><p className="text-[11px] text-ink-muted">APR</p><p className="text-sm font-semibold tabular">{pct(offer.apr, 1)}</p></div>
         </Card>
-        <DemoHint>No money moves and no agreement exists. This is the end of the demo journey.</DemoHint>
+        <DemoHint>No money moves and no agreement exists. That’s the borrower’s side done. Next, see the same application from the lender’s side.</DemoHint>
         <Actions back={false}>
           <ResetDemo variant="block" />
-          <a href="/" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-ink px-5 text-[15px] font-semibold text-white">About this demo <ArrowUpRight className="h-4 w-4" /></a>
+          <Link to="/lender" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-ink px-5 text-[15px] font-semibold text-white"><BriefcaseBusiness className="h-4 w-4" />See the lender view</Link>
         </Actions>
       </Screen>
     )
