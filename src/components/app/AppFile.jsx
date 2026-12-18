@@ -177,9 +177,9 @@ export default function AppFile() {
             ))}
           </AnimatePresence>
           <div className="flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
-            <SourceBadge source="verified" />
-            <SourceBadge source="extracted" />
-            <SourceBadge source="provided" />
+            <SourceBadge source="verified" lender />
+            <SourceBadge source="extracted" lender />
+            <SourceBadge source="provided" lender />
           </div>
         </>
       )}

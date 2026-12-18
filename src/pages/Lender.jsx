@@ -84,9 +84,9 @@ function DataRows({ rows, cols = 2 }) {
       {rows.map((x) => (
         <div key={x.label} className="flex items-start justify-between gap-3 border-b border-slate-100 py-2.5 text-sm">
           <dt className="shrink-0 text-ink-muted">{x.label}</dt>
-          <dd className="flex min-w-0 flex-col items-end gap-1 text-right">
+          <dd className="flex min-w-0 items-center justify-end gap-2 text-right">
             <span className="break-words font-medium text-ink">{x.value}</span>
-            {x.source && <SourceBadge source={x.source} via={x.via} showVia className="max-w-full truncate" />}
+            {x.source && <SourceBadge source={x.source} via={x.via} lender iconOnly />}
           </dd>
         </div>
       ))}
@@ -186,6 +186,12 @@ export default function Lender() {
           {total > 0 && (
             <div className="rounded-xl bg-white p-4 text-ink">
               <FileSummary counts={counts} total={total} audience="lender" />
+              <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-slate-100 pt-3 text-xs text-ink-muted">
+                <span className="flex items-center gap-1.5"><SourceBadge source="verified" lender iconOnly />Verified at the source</span>
+                <span className="flex items-center gap-1.5"><SourceBadge source="extracted" lender iconOnly />AI-extracted from a document</span>
+                <span className="flex items-center gap-1.5"><SourceBadge source="provided" lender iconOnly />Entered by the borrower</span>
+                <span className="text-slate-400">Hover an icon for its source.</span>
+              </p>
             </div>
           )}
         </div>
@@ -282,7 +288,7 @@ function PrincipalSection({ state, scenario, decision }) {
                   <div className="flex justify-between"><dt className="text-ink-muted">Derogatory marks</dt><dd className="font-medium tabular">{c.derogatories}</dd></div>
                   <div className="flex justify-between"><dt className="text-ink-muted">Inquiries (6 mo)</dt><dd className="font-medium tabular">{c.inquiries6mo}</dd></div>
                 </dl>
-                <SourceBadge source="verified" via="Experian soft pull (simulated)" showVia className="mt-3" />
+                <SourceBadge source="verified" via="Experian soft pull (simulated)" lender className="mt-3" />
               </>
             ) : (
               <p className="mt-2 text-sm text-ink-muted">Pulled at submission, with the borrower’s consent.</p>
@@ -359,7 +365,7 @@ function AssetsSection({ state, scenario, analysis: a }) {
               </li>
             ))}
           </ul>
-          <SourceBadge source="verified" via={via} showVia className="mt-2" />
+          <SourceBadge source="verified" via={via} lender className="mt-2" />
         </div>
         <div>
           <SubHead>Month-end balance, operating account</SubHead>
@@ -443,7 +449,7 @@ function PnlSection({ state, analysis: a, acceptedDocs, decision }) {
       <div className="mt-6">
         <div className="flex items-center justify-between">
           <SubHead>Monthly deposits vs. operating expenses</SubHead>
-          <SourceBadge source="verified" via={`Bank connection · ${state.bank.institution}`} className="mb-2.5" />
+          <SourceBadge source="verified" via={`Bank connection · ${state.bank.institution}`} lender className="mb-2.5" />
         </div>
         <div className="-ml-3 h-56">
           <ResponsiveContainer width="100%" height="100%">
@@ -479,13 +485,13 @@ function PnlSection({ state, analysis: a, acceptedDocs, decision }) {
                   <div key={c.label} className="rounded-lg bg-white p-3 ring-1 ring-slate-200">
                     <p className="text-[11px] text-ink-muted">{c.label}</p>
                     <p className="text-base font-semibold tabular text-ink">{money(c.value)}</p>
-                    <SourceBadge source={c.source} via={c.via} className="mt-1" />
+                    <SourceBadge source={c.source} via={c.via} lender className="mt-1" />
                   </div>
                 ))}
                 <div className="rounded-lg bg-white p-3 ring-1 ring-slate-200">
                   <p className="text-[11px] text-ink-muted">Borrower explanation</p>
                   <p className="text-sm font-medium text-ink">{x.options.find((o) => o.value === state.resolutions[x.id])?.label || 'Not resolved'}</p>
-                  <SourceBadge source="provided" via="Borrower" className="mt-1" />
+                  <SourceBadge source="provided" via="Borrower" lender className="mt-1" />
                 </div>
               </div>
             </div>
@@ -592,7 +598,7 @@ function UnderwritingSection({ state, decision, questions, onDecide }) {
               <li key={q.id} className="rounded-xl border border-slate-200 p-3.5 text-sm">
                 <p className="flex items-center gap-1.5 font-medium text-ink"><MessageSquareQuote className="h-4 w-4 text-ink-muted" />{q.title}</p>
                 <p className="mt-1 text-xs text-ink-muted">Evidence: {q.evidence.join(' · ')}</p>
-                <p className="mt-2 flex items-center gap-2"><SourceBadge source="provided" /><span className="font-medium text-ink">{ANSWER_LABELS[state.answers[q.id]] || 'Not answered'}</span></p>
+                <p className="mt-2 flex items-center gap-2"><SourceBadge source="provided" lender /><span className="font-medium text-ink">{ANSWER_LABELS[state.answers[q.id]] || 'Not answered'}</span></p>
               </li>
             ))}
           </ul>
