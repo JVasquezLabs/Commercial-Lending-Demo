@@ -9,11 +9,11 @@ export const src = (value, source, via) => ({ value, source, via })
 export function identityFields(s) {
   const a = s.applicant
   return {
-    firstName: src(a.firstName, 'verified', 'Identity network'),
-    lastName: src(a.lastName, 'verified', 'Identity network'),
-    dob: src(a.dobDisplay, 'verified', 'Identity network'),
-    address: src(a.address, 'verified', 'Identity network'),
-    email: src(a.email, 'verified', 'Identity network'),
+    firstName: src(a.firstName, 'verified', 'Prove (simulated)'),
+    lastName: src(a.lastName, 'verified', 'Prove (simulated)'),
+    dob: src(a.dobDisplay, 'verified', 'Prove (simulated)'),
+    address: src(a.address, 'verified', 'Prove (simulated)'),
+    email: src(a.email, 'verified', 'Prove (simulated)'),
     phone: src(formatPhone(a.phone), 'verified', 'SMS code'),
   }
 }

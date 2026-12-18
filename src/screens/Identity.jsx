@@ -68,7 +68,8 @@ export function Phone() {
                 />
               </span>
             </label>
-            <DemoHint>A fictional 555 number is prefilled. Any 10 digits work. No text is actually sent.</DemoHint>
+            <p className="flex items-center gap-1.5 text-xs font-medium text-ink-muted"><BadgeCheck className="h-3.5 w-3.5 text-verified" />Identity verification by Prove</p>
+            <DemoHint>A fictional 555 number is prefilled. Any 10 digits work. No text is actually sent, and the Prove check is simulated.</DemoHint>
           </Card>
           <p className="text-[13px] leading-relaxed text-ink-muted">
             We use your number only to verify it’s you. We won’t call or text you without your OK, and we never sell your data.
@@ -126,7 +127,7 @@ export function Identity() {
       <Screen>
         <ScreenHeader eyebrow="Step 1 · You" title="Verifying your identity" />
         <Processing
-          provider="Identity network · simulated (Proof-style)"
+          provider="Identity verification by Prove · simulated"
           title="Matching your phone to a verified identity"
           subtitle="No documents or Social Security number needed."
           steps={[
@@ -148,7 +149,7 @@ export function Identity() {
   return (
     <Screen>
       <ScreenHeader eyebrow="Step 1 · You" title={`We found you, ${f.firstName.value}. Does this look right?`}>
-        These details came from a verified identity record. Fix anything that’s out of date.
+        Prove matched these details to a verified identity record. Fix anything that’s out of date.
       </ScreenHeader>
       <Card className="py-2">
         <div className="flex items-center gap-3 border-b border-slate-100 py-3">

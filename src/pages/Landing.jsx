@@ -116,7 +116,7 @@ export default function Landing() {
               </Link>
             </div>
             {VISIBLE_SCENARIOS.length > 1 && <a href="#scenarios" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-ink">Or choose one of three borrower scenarios <ArrowRight className="h-3.5 w-3.5" /></a>}
-            <p className="flex items-start gap-2 text-sm text-ink-muted"><FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" /><span>Synthetic data and simulated integrations that run entirely in your browser. <span className="font-medium text-ink-soft">One exception:</span> the optional live Plaid Sandbox connection.</span></p>
+            <p className="flex items-start gap-2 text-sm text-ink-muted"><FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" /><span>Built on synthetic data. Identity checks simulate <span className="font-medium text-ink-soft">Prove</span>, and bank data runs on <span className="font-medium text-ink-soft">Plaid’s real Sandbox</span>.</span></p>
           </motion.div>
           <motion.div {...fade} transition={{ ...fade.transition, delay: 0.15 }}>
             <HeroFile />
@@ -243,7 +243,7 @@ export default function Landing() {
               { icon: FileX2, work: 'Stipulation collection', before: 'Fixed checklist sent upfront; several rounds of borrower follow-up', after: 'Only documents the data calls for, each with a reason. Zero for a clean file.' },
               { icon: Keyboard, work: 'Data entry and re-keying', before: 'Borrower types it, ops re-keys it into LOS/CRM, errors found later', after: 'Fields arrive verified or AI-extracted, tagged by source, confirmed by the borrower' },
               { icon: Filter, work: 'Early screening', before: 'Ineligible files often discovered after full document collection', after: 'Knockouts flagged from retrieved data before any documents are requested' },
-              { icon: BadgeCheck, work: 'Identity and ownership checks', before: 'Manual ID document review; ownership confirmed by email or call', after: 'Identity verified via phone and identity network; owners matched to registry' },
+              { icon: BadgeCheck, work: 'Identity and ownership checks', before: 'Manual ID document review; ownership confirmed by email or call', after: 'Identity verified by phone with Prove; owners matched to the registry' },
               { icon: ScrollText, work: 'Decision documentation', before: 'Reason codes and memos reconstructed after the fact', after: 'Every factor, value and guideline recorded at decision time, plus an Asset Report' },
             ].map(({ icon: Icon, work, before, after }) => (
               <motion.div key={work} {...fade} className="grid gap-2 border-t border-white/10 px-5 py-4 text-sm md:grid-cols-[1.1fr_1fr_1.2fr] md:gap-4">
@@ -268,7 +268,7 @@ export default function Landing() {
         </motion.div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { icon: Fingerprint, title: 'Identity verification', body: 'Phone possession plus an identity-network lookup (Proof-style) returns a verified profile. No SSN typed.' },
+            { icon: Fingerprint, title: 'Identity verification', body: 'Prove verifies the phone and returns a verified identity profile. No SSN typed.' },
             { icon: Building2, title: 'Business data', body: 'Secretary of State, EIN match, business bureaus and ownership registries in one search.' },
             { icon: Landmark, title: 'Bank data', body: 'A Plaid-style connection replaces statements: deposits, trends, recurring debt, returned items.', live: true },
             { icon: ScanText, title: 'Document AI', body: 'Classifies uploads, extracts figures with page references, validates against verified data and flags discrepancies.' },
@@ -280,7 +280,7 @@ export default function Landing() {
                 <Icon className="h-5 w-5 text-brand-600" />
                 <span className="flex gap-1.5">
                   <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Simulated</span>
-                  {live && <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">Optional live</span>}
+                  {live && <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">Live · Plaid Sandbox</span>}
                 </span>
               </div>
               <h3 className="mt-3 font-semibold text-ink">{title}</h3>
@@ -322,7 +322,7 @@ export default function Landing() {
           <Logo />
           <p className="max-w-3xl">
             Commercial Lending Demo is a product demonstration, not a lender, and makes no offers of credit. All people, businesses, banks, lenders and financial data are fictional.
-            Third-party services are simulated in the browser; references to provider categories (such as Plaid-style bank connections or Proof-style identity verification) describe the concept. The only exception is the optional live Plaid Sandbox connection, which calls Plaid’s test environment through a server function and uses only Plaid test data.
+            Identity verification by Prove and the other third-party services are simulated in the browser. Plaid is the exception: Asset Reports, and optionally the bank connection, call Plaid’s real Sandbox through a server function and use only Plaid test data.
             Decision rules are illustrative and are not a validated underwriting policy.
           </p>
         </div>

@@ -270,7 +270,7 @@ function PrincipalSection({ state, scenario, decision }) {
         </div>
         <div className="space-y-5">
           <div>
-            <SubHead>Identity verification</SubHead>
+            <SubHead>Identity verification · Prove</SubHead>
             <ul className="space-y-2 text-sm">
               {['Phone possession (one-time code)', 'Carrier & line tenure', 'Identity record match', 'Watchlist & fraud screening'].map((x) => (
                 <li key={x} className="flex items-center gap-2">

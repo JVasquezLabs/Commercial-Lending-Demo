@@ -18,7 +18,7 @@ export function getRequirements({ scenario, analysis, answers, needs, monthsInBu
   const waived = [
     { title: 'Bank statements', why: `12 months of transactions came from your bank connection${analysis ? ` (${analysis.transactionCount.toLocaleString()} transactions)` : ''}.` },
     { title: 'Articles of organization', why: 'Verified directly with the Secretary of State.' },
-    { title: 'Photo ID', why: 'Your identity was verified through the identity network.' },
+    { title: 'Photo ID', why: 'Your identity was verified by Prove.' },
   ]
 
   // If the information we already hold rules out an offer, don't make anyone gather paperwork.

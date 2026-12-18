@@ -18,7 +18,7 @@ export function DemoBanner() {
         <FlaskConical className="mr-1.5 inline h-3 w-3 -translate-y-px text-amber-300" />
         <span className="font-semibold text-white">Demonstration.</span>
         <span className="sm:hidden"> Synthetic data only.</span>
-        <span className="hidden sm:inline"> All people, businesses and data are synthetic. Everything runs in your browser, except the optional live Plaid Sandbox connection.</span>
+        <span className="hidden sm:inline"> All data is synthetic. Prove identity checks are simulated; bank data runs on Plaid’s real Sandbox.</span>
       </p>
       <button
         type="button"
