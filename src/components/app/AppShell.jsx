@@ -12,7 +12,7 @@ export function DemoBanner() {
   return (
     <div className="bg-ink px-4 py-1.5 text-center text-[11px] font-medium text-slate-300 sm:text-xs">
       <FlaskConical className="mr-1.5 inline h-3 w-3 -translate-y-px text-amber-300" />
-      <span className="font-semibold text-white">Demonstration.</span> All people, businesses and data are synthetic. Nothing you enter leaves this browser.
+      <span className="font-semibold text-white">Demonstration.</span> All people, businesses and data are synthetic. Everything runs in your browser, except the optional live Plaid Sandbox connection.
     </div>
   )
 }

@@ -116,7 +116,7 @@ export default function DemoPanel() {
                     <span className="block text-sm font-semibold text-ink">Live Plaid Sandbox</span>
                     <span className="block text-xs text-ink-muted">
                       {plaidAvailable
-                        ? 'Use real Plaid Link (Sandbox) to connect. Cash-flow analysis still uses the scenario’s synthetic history.'
+                        ? 'The one exception to browser-only: calls Plaid’s Sandbox (test data only) through a server function. Cash-flow analysis still uses the scenario’s synthetic history.'
                         : 'Not available here. Needs the Netlify deployment with Plaid keys.'}
                     </span>
                   </span>

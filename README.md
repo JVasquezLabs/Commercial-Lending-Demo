@@ -2,7 +2,9 @@
 
 An AI-native small business lending prototype. The guiding principle: **never ask a borrower for information we can reliably get elsewhere.** Retrieve it, prefill it, ask the borrower to confirm, and only ask for what's still missing.
 
-> **This is a demonstration.** All people, businesses, banks, lenders and financial data are synthetic. Every third-party integration (identity, business data, bank connection, document AI, credit, decisioning) is simulated in the browser. No data leaves the browser, and the decision rules are illustrative, not underwriting policy.
+> **This is a demonstration.** All people, businesses, banks, lenders and financial data are synthetic. Every third-party integration (identity, business data, bank connection, document AI, credit, decisioning) is simulated in the browser, and the decision rules are illustrative, not underwriting policy.
+>
+> **One exception:** the optional live Plaid Sandbox mode (Demo panel toggle, and the Asset Report in the underwriter view) calls Plaid's Sandbox test environment through a Netlify Function that holds the keys (`P_Client_ID`, `p_SandboxSec`). Sandbox returns only Plaid test data, and nothing from the demo application is sent.
 
 ## Run locally
 

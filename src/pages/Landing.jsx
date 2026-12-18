@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, BriefcaseBusiness, Search, CheckCheck, MessageCircleQuestion, Fingerprint, Building2, Landmark, ScanText, Gauge, Scale, FlaskConical } from 'lucide-react'
+import { ArrowRight, BriefcaseBusiness, Search, Timer, FileX2, Keyboard, ScrollText, Filter, BadgeCheck, Radio, CheckCheck, MessageCircleQuestion, Fingerprint, Building2, Landmark, ScanText, Gauge, Scale, FlaskConical } from 'lucide-react'
 import Logo from '@/components/app/Logo'
 import SourceBadge from '@/components/app/SourceBadge'
 import { DemoBanner } from '@/components/app/AppShell'
@@ -93,14 +93,12 @@ export default function Landing() {
               <Link to={startHref} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-ink px-6 font-semibold text-white transition hover:bg-[#13304d]">
                 {startLabel} <ArrowRight className="h-4 w-4" />
               </Link>
-              <a href="#scenarios" className="inline-flex h-12 items-center justify-center rounded-xl border border-slate-200 px-6 font-semibold text-ink transition hover:bg-slate-50">
-                Choose a scenario
-              </a>
+              <Link to="/lender" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-brand-500 bg-brand-50 px-6 font-semibold text-brand-700 transition hover:bg-brand-100">
+                <BriefcaseBusiness className="h-4 w-4" /> Explore underwriter experience
+              </Link>
             </div>
-            <Link to="/lender" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
-              <BriefcaseBusiness className="h-4 w-4" /> Or see the lender’s side: the underwriter view with a Plaid Asset Report
-            </Link>
-            <p className="flex items-center gap-2 text-sm text-ink-muted"><FlaskConical className="h-4 w-4 text-amber-500" />Synthetic data and simulated integrations. Nothing leaves your browser.</p>
+            <a href="#scenarios" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-ink">Or choose one of three borrower scenarios <ArrowRight className="h-3.5 w-3.5" /></a>
+            <p className="flex items-start gap-2 text-sm text-ink-muted"><FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" /><span>Synthetic data and simulated integrations that run entirely in your browser. <span className="font-medium text-ink-soft">One exception:</span> the optional live Plaid Sandbox connection.</span></p>
           </motion.div>
           <motion.div {...fade} transition={{ ...fade.transition, delay: 0.15 }}>
             <HeroFile />
@@ -181,44 +179,113 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Lender benefits */}
+      <section className="border-t border-slate-100 bg-ink text-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <motion.div {...fade} className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-brand-300">For the lender</p>
+              <h2 className="text-3xl font-semibold tracking-tight">Less re-keying, fewer follow-ups, faster and defensible decisions.</h2>
+              <p className="text-slate-300">The same orchestration that shortens the borrower’s application removes manual work from operations and underwriting.</p>
+            </div>
+            <Link to="/lender" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-6 font-semibold text-ink transition hover:bg-slate-100">
+              <BriefcaseBusiness className="h-4 w-4" /> Explore underwriter experience
+            </Link>
+          </motion.div>
+
+          <div className="mt-10 grid gap-3 sm:grid-cols-3">
+            {[
+              ['~75%', 'of application fields arrive verified or extracted, with their source attached'],
+              ['0–2', 'documents requested per application across the three scenarios'],
+              ['0', 'bank statements spread by hand. Cash flow comes from the bank connection.'],
+            ].map(([n, label]) => (
+              <motion.div key={label} {...fade} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+                <p className="text-4xl font-semibold tracking-tight text-white">{n}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{label}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-6 overflow-hidden rounded-2xl ring-1 ring-white/10">
+            <div className="hidden grid-cols-[1.1fr_1fr_1.2fr] gap-4 bg-white/5 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400 md:grid">
+              <span>Work</span><span>Typical manual process</span><span>With this approach (estimated)</span>
+            </div>
+            {[
+              { icon: Timer, work: 'Bank statement analysis', before: 'Analyst spreads 3–12 months of PDFs: roughly 30–60 min per file', after: 'Deposits, trends, recurring debt and returned items computed on connect: minutes, not hours' },
+              { icon: FileX2, work: 'Stipulation collection', before: 'Fixed checklist sent upfront; several rounds of borrower follow-up', after: 'Only documents the data calls for, each with a reason. Zero for a clean file.' },
+              { icon: Keyboard, work: 'Data entry and re-keying', before: 'Borrower types it, ops re-keys it into LOS/CRM, errors found later', after: 'Fields arrive verified or AI-extracted, tagged by source, confirmed by the borrower' },
+              { icon: Filter, work: 'Early screening', before: 'Ineligible files often discovered after full document collection', after: 'Knockouts flagged from retrieved data before any documents are requested' },
+              { icon: BadgeCheck, work: 'Identity and ownership checks', before: 'Manual ID document review; ownership confirmed by email or call', after: 'Identity verified via phone and identity network; owners matched to registry' },
+              { icon: ScrollText, work: 'Decision documentation', before: 'Reason codes and memos reconstructed after the fact', after: 'Every factor, value and guideline recorded at decision time, plus an Asset Report' },
+            ].map(({ icon: Icon, work, before, after }) => (
+              <motion.div key={work} {...fade} className="grid gap-2 border-t border-white/10 px-5 py-4 text-sm md:grid-cols-[1.1fr_1fr_1.2fr] md:gap-4">
+                <span className="flex items-center gap-2.5 font-semibold text-white"><Icon className="h-4 w-4 shrink-0 text-brand-300" />{work}</span>
+                <span className="text-slate-400"><span className="font-medium text-slate-500 md:hidden">Today: </span>{before}</span>
+                <span className="text-slate-200"><span className="font-medium text-brand-300 md:hidden">Here: </span>{after}</span>
+              </motion.div>
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-slate-500">
+            Directional estimates for illustration, based on common manual workflows and the three demo scenarios. Not measured results; validate against your own operating baseline.
+          </p>
+        </div>
+      </section>
+
       {/* Under the hood */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <motion.div {...fade} className="max-w-2xl space-y-3">
           <p className="eyebrow">Under the hood</p>
           <h2 className="text-3xl font-semibold tracking-tight text-ink">Orchestrated data, simulated for the demo.</h2>
-          <p className="text-ink-muted">Each service stands in for a real provider category. Responses are scripted per scenario, with realistic latency.</p>
+          <p className="text-ink-muted">Each service stands in for a real provider category. Responses are scripted per scenario, with realistic latency, and run entirely in the browser.</p>
         </motion.div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { icon: Fingerprint, title: 'Identity verification', body: 'Phone possession plus an identity-network lookup (Proof-style) returns a verified profile. No SSN typed.' },
             { icon: Building2, title: 'Business data', body: 'Secretary of State, EIN match, business bureaus and ownership registries in one search.' },
-            { icon: Landmark, title: 'Bank data', body: 'A Plaid-style connection replaces statements: deposits, trends, recurring debt, returned items.' },
+            { icon: Landmark, title: 'Bank data', body: 'A Plaid-style connection replaces statements: deposits, trends, recurring debt, returned items.', live: true },
             { icon: ScanText, title: 'Document AI', body: 'Classifies uploads, extracts figures with page references, validates against verified data and flags discrepancies.' },
             { icon: Gauge, title: 'Credit', body: 'A soft inquiry with the borrower’s consent. Synthetic profiles only.' },
             { icon: Scale, title: 'Decision engine', body: 'Deterministic, explainable rules: time in business, revenue, stability, DSCR, existing debt, credit.' },
-          ].map(({ icon: Icon, title, body }) => (
+          ].map(({ icon: Icon, title, body, live }) => (
             <motion.div key={title} {...fade} className="rounded-2xl border border-slate-200 p-5">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <Icon className="h-5 w-5 text-brand-600" />
-                <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Simulated</span>
+                <span className="flex gap-1.5">
+                  <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Simulated</span>
+                  {live && <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">Optional live</span>}
+                </span>
               </div>
               <h3 className="mt-3 font-semibold text-ink">{title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-ink-muted">{body}</p>
             </motion.div>
           ))}
         </div>
+        <motion.div {...fade} className="mt-6 flex gap-3 rounded-2xl border border-brand-200 bg-brand-50/50 p-5">
+          <Radio className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+          <div className="text-sm leading-relaxed">
+            <p className="font-semibold text-ink">The one exception to browser-only: live Plaid Sandbox</p>
+            <p className="mt-1 text-ink-muted">
+              Everything above is simulated in your browser by default. If a presenter turns on <span className="font-medium text-ink-soft">Live Plaid Sandbox</span> in the Demo panel, or generates an Asset Report in the underwriter view, the app calls Plaid’s Sandbox test environment through a small server function that holds the API keys. Sandbox contains only Plaid’s test data: no real bank accounts, and nothing from the demo application is sent.
+            </p>
+          </div>
+        </motion.div>
       </section>
 
       {/* CTA */}
       <section className="px-4 pb-16 sm:px-6">
         <motion.div {...fade} className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl bg-ink p-8 text-white sm:p-12 lg:flex-row lg:items-center">
           <div className="space-y-2">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">See it from the borrower’s side.</h2>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">See both sides of the same application.</h2>
             <p className="text-slate-300">Works on a phone. Use the Demo panel to switch scenarios or jump to any step.</p>
           </div>
-          <Link to={startHref} className="inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-6 font-semibold text-ink transition hover:bg-slate-100">
-            {startLabel} <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Link to={startHref} className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 font-semibold text-ink transition hover:bg-slate-100">
+              {startLabel} <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/lender" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/30 px-6 font-semibold text-white transition hover:bg-white/10">
+              <BriefcaseBusiness className="h-4 w-4" /> Explore underwriter experience
+            </Link>
+          </div>
         </motion.div>
       </section>
 
@@ -227,7 +294,7 @@ export default function Landing() {
           <Logo />
           <p className="max-w-3xl">
             Commercial Lending Demo is a product demonstration, not a lender, and makes no offers of credit. All people, businesses, banks, lenders and financial data are fictional.
-            Third-party services are simulated; references to provider categories (such as Plaid-style bank connections or Proof-style identity verification) describe the concept, not an integration.
+            Third-party services are simulated in the browser; references to provider categories (such as Plaid-style bank connections or Proof-style identity verification) describe the concept. The only exception is the optional live Plaid Sandbox connection, which calls Plaid’s test environment through a server function and uses only Plaid test data.
             Decision rules are illustrative and are not a validated underwriting policy.
           </p>
         </div>
