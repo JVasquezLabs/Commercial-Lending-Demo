@@ -173,7 +173,7 @@ export default function Lender() {
                 <AssetReportPanel />
               </div>
 
-              <aside className="card-surface h-fit p-5 lg:sticky lg:top-20">
+              <aside className="h-fit lg:sticky lg:top-20">
                 <AppFile showLink={false} />
               </aside>
             </div>

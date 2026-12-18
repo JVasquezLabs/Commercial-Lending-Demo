@@ -59,7 +59,7 @@ export default function AppShell({ children }) {
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-6 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_300px]">
         <main className="mx-auto w-full max-w-xl lg:mx-0">{children}</main>
         <aside className="hidden lg:block">
-          <div className="card-surface sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto p-5">
+          <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto rounded-2xl">
             <AppFile />
           </div>
         </aside>

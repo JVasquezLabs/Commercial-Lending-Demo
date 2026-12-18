@@ -134,8 +134,8 @@ export default function AppFile({ showLink = true }) {
       : `Live · borrower is on step ${step + 1} of ${STEPS.length} (${STEPS[step].label})`
 
   return (
-    <div className="space-y-5">
-      <div className="rounded-xl bg-ink p-4 text-white">
+    <div className="overflow-hidden rounded-2xl border-2 border-ink bg-white shadow-card">
+      <div className="bg-ink p-4 text-white">
         <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-300">
           <Eye className="h-3.5 w-3.5" /> Lender side
         </p>
@@ -151,6 +151,7 @@ export default function AppFile({ showLink = true }) {
           {liveLabel}
         </p>
       </div>
+      <div className="space-y-5 p-4">
       {total === 0 ? (
         <p className="rounded-xl border border-dashed border-slate-200 p-4 text-sm leading-relaxed text-ink-muted">
           Nothing yet. As soon as the borrower verifies their phone, identity, business, bank and document data start landing here, each tagged with its source.
@@ -188,6 +189,7 @@ export default function AppFile({ showLink = true }) {
           Open full underwriter view <ArrowRight className="h-4 w-4 text-brand-600" />
         </Link>
       )}
+      </div>
     </div>
   )
 }
