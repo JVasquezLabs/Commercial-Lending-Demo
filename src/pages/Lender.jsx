@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowLeft, CheckCircle2, AlertTriangle, XCircle, UserRound, Building2, Landmark, LineChart as LineChartIcon,
@@ -122,7 +123,16 @@ const pillsFor = (rows) => <SourcePills verified={countBy(rows, 'verified')} ext
 
 export default function Lender() {
   const store = useStore()
-  const { state, scenario, decision, monthsInBusiness, jump } = store
+  const { state, scenario, decision, analysis, requirements, monthsInBusiness, jump } = store
+  const [tab, setTab] = useState('principal')
+  const ready = {
+    principal: !!state.identity,
+    business: !!state.business?.confirmed,
+    assets: !!analysis,
+    pnl: !!analysis,
+    underwriting: !!decision,
+    documents: !!requirements && !!state.bank,
+  }
   const { counts, total } = useApplicationFile()
   const step = stepOf(state.screen)
   const live = state.funded
@@ -166,7 +176,8 @@ export default function Lender() {
                 </span>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-6 text-left lg:text-right">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-left sm:grid-cols-4 lg:text-right">
+              <div><p className="text-xs text-slate-400">Annual revenue</p><p className="text-xl font-semibold tabular">{analysis ? money(analysis.annualizedRevenue) : '—'}</p></div>
               <div><p className="text-xs text-slate-400">Requested</p><p className="text-xl font-semibold tabular">{state.needs ? money(state.needs.amount) : '—'}</p></div>
               <div><p className="text-xs text-slate-400">Max offer</p><p className="text-xl font-semibold tabular">{decision?.maxOffer ? money(decision.maxOffer) : '—'}</p></div>
               <div><p className="text-xs text-slate-400">Pricing tier</p><p className="text-xl font-semibold">{decision && decision.status !== 'declined' ? decision.tier : '—'}</p></div>
@@ -180,24 +191,40 @@ export default function Lender() {
         </div>
       </div>
 
-      {/* Section nav */}
+      {/* Section tabs */}
       <nav className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur" aria-label="Sections">
-        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 py-2 sm:px-6">
-          {SECTIONS.map(({ id, label, icon: Icon }) => (
-            <a key={id} href={`#${id}`} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink-soft transition hover:bg-slate-100 hover:text-ink">
-              <Icon className="h-4 w-4 text-ink-muted" />{label}
-            </a>
-          ))}
+        <div role="tablist" className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 sm:px-6">
+          {SECTIONS.map(({ id, label, icon: Icon }) => {
+            const active = tab === id
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTab(id)}
+                className={cn(
+                  'relative inline-flex shrink-0 items-center gap-1.5 px-3.5 py-3.5 text-sm font-semibold transition',
+                  active ? 'text-ink' : ready[id] ? 'text-ink-soft hover:text-ink' : 'text-slate-400 hover:text-ink-soft',
+                )}
+              >
+                <Icon className={cn('h-4 w-4', active ? 'text-brand-600' : 'text-current')} />
+                {label}
+                {!ready[id] && <span className="h-1.5 w-1.5 rounded-full bg-slate-300" title="Not available yet" />}
+                {active && <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-brand-500" />}
+              </button>
+            )
+          })}
         </div>
       </nav>
 
-      <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-        <PrincipalSection {...store} />
-        <BusinessSection {...store} />
-        <AssetsSection {...store} />
-        <PnlSection {...store} />
-        <UnderwritingSection {...store} onDecide={() => jump('decision')} />
-        <DocumentsSection {...store} />
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6" role="tabpanel">
+        {tab === 'principal' && <PrincipalSection {...store} />}
+        {tab === 'business' && <BusinessSection {...store} />}
+        {tab === 'assets' && <AssetsSection {...store} />}
+        {tab === 'pnl' && <PnlSection {...store} />}
+        {tab === 'underwriting' && <UnderwritingSection {...store} onDecide={() => jump('decision')} />}
+        {tab === 'documents' && <DocumentsSection {...store} />}
       </main>
       <DemoPanel />
     </div>
