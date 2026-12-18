@@ -1,4 +1,6 @@
-import { FileText } from 'lucide-react'
+import { Eye, ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { STEPS, stepOf } from '@/state/flow'
 import { motion, AnimatePresence } from 'framer-motion'
 import SourceBadge, { sourceKey } from './SourceBadge'
 import { useStore } from '@/state/store'
@@ -93,14 +95,15 @@ export function useApplicationFile() {
   return { sections, counts, total: all.length }
 }
 
-export function FileSummary({ counts, total }) {
+export function FileSummary({ counts, total, audience = 'borrower' }) {
   if (!total) return null
   const auto = counts.verified + counts.extracted
+  const lender = audience === 'lender'
   return (
     <div className="space-y-2.5">
       <div className="flex items-baseline justify-between">
-        <p className="text-sm font-semibold text-ink">{total} fields</p>
-        <p className="text-xs text-ink-muted">{Math.round((auto / total) * 100)}% filled for you</p>
+        <p className="text-sm font-semibold text-ink">{total} {lender ? 'data points' : 'fields'}</p>
+        <p className="text-xs text-ink-muted">{Math.round((auto / total) * 100)}% {lender ? 'gathered automatically' : 'filled for you'}</p>
       </div>
       <div className="flex h-2 overflow-hidden rounded-full bg-slate-100">
         <div className="bg-verified transition-all duration-500" style={{ width: `${(counts.verified / total) * 100}%` }} />
@@ -109,28 +112,52 @@ export function FileSummary({ counts, total }) {
       </div>
       <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-medium text-ink-muted">
         <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-verified" />{counts.verified} verified</span>
-        <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-extracted" />{counts.extracted} extracted</span>
-        <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-slate-400" />{counts.provided} from you</span>
+        <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-extracted" />{counts.extracted} {lender ? 'AI-extracted' : 'extracted'}</span>
+        <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-slate-400" />{counts.provided} {lender ? 'borrower-entered' : 'from you'}</span>
       </div>
     </div>
   )
 }
 
-export default function AppFile() {
+/**
+ * Lender-side panel: what underwriting can already see, live, at the
+ * borrower's current step. Borrowers don't see this in a real deployment.
+ */
+export default function AppFile({ showLink = true }) {
   const { sections, counts, total } = useApplicationFile()
+  const { state } = useStore()
+  const step = stepOf(state.screen)
+  const liveLabel = state.funded
+    ? 'Application complete'
+    : step < 0
+      ? 'Waiting for the borrower to start'
+      : `Live · borrower is on step ${step + 1} of ${STEPS.length} (${STEPS[step].label})`
+
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-2">
-        <FileText className="h-4 w-4 text-ink-muted" />
-        <h2 className="text-sm font-semibold text-ink">Your application file</h2>
+      <div className="rounded-xl bg-ink p-4 text-white">
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-300">
+          <Eye className="h-3.5 w-3.5" /> Lender side
+        </p>
+        <h2 className="mt-1.5 text-[15px] font-semibold leading-snug">What underwriting sees right now</h2>
+        <p className="mt-1 text-xs leading-relaxed text-slate-300">
+          Assembled automatically as the borrower moves through the application. The borrower never sees this panel.
+        </p>
+        <p className="mt-3 flex items-center gap-2 text-[11px] font-medium text-slate-200">
+          <span className="relative flex h-2 w-2">
+            {!state.funded && step >= 0 && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />}
+            <span className={`relative inline-flex h-2 w-2 rounded-full ${step >= 0 ? 'bg-emerald-400' : 'bg-slate-500'}`} />
+          </span>
+          {liveLabel}
+        </p>
       </div>
       {total === 0 ? (
         <p className="rounded-xl border border-dashed border-slate-200 p-4 text-sm leading-relaxed text-ink-muted">
-          This fills in as we go. Each detail shows where it came from, so you can see exactly what we looked up and what you told us.
+          Nothing yet. As soon as the borrower verifies their phone, identity, business, bank and document data start landing here, each tagged with its source.
         </p>
       ) : (
         <>
-          <FileSummary counts={counts} total={total} />
+          <FileSummary counts={counts} total={total} audience="lender" />
           <AnimatePresence initial={false}>
             {sections.map((s) => (
               <motion.div key={s.title} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-2">
@@ -155,6 +182,11 @@ export default function AppFile() {
             <SourceBadge source="provided" />
           </div>
         </>
+      )}
+      {showLink && (
+        <Link to="/lender" className="flex items-center justify-between rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-ink transition hover:border-brand-300 hover:bg-brand-50/40">
+          Open full underwriter view <ArrowRight className="h-4 w-4 text-brand-600" />
+        </Link>
       )}
     </div>
   )

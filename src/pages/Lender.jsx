@@ -174,7 +174,7 @@ export default function Lender() {
               </div>
 
               <aside className="card-surface h-fit p-5 lg:sticky lg:top-20">
-                <AppFile />
+                <AppFile showLink={false} />
               </aside>
             </div>
           </>

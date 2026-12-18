@@ -31,8 +31,8 @@ function HeroFile() {
   return (
     <div className="card-surface relative overflow-hidden p-5 shadow-lift">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-ink">Application file</p>
-        <span className="text-xs font-medium text-ink-muted">16 of 20 fields filled for you</span>
+        <p className="text-sm font-semibold text-ink">What underwriting sees</p>
+        <span className="text-xs font-medium text-ink-muted">16 of 20 data points gathered automatically</span>
       </div>
       <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-slate-100">
         <div className="w-[65%] bg-verified" />

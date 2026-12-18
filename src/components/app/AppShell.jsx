@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FileText, FlaskConical, BriefcaseBusiness } from 'lucide-react'
+import { Eye, FlaskConical, BriefcaseBusiness } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet'
 import Logo from './Logo'
 import StepRail from './StepRail'
@@ -38,14 +38,14 @@ export default function AppShell({ children }) {
             <Sheet>
               <SheetTrigger asChild>
                 <button type="button" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-ink lg:hidden">
-                  <FileText className="h-3.5 w-3.5" />
-                  File{total ? ` · ${total}` : ''}
+                  <Eye className="h-3.5 w-3.5" />
+                  UW sees{total ? ` · ${total}` : ''}
                 </button>
               </SheetTrigger>
               <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto rounded-t-2xl">
                 <SheetHeader className="sr-only">
-                  <SheetTitle>Your application file</SheetTitle>
-                  <SheetDescription>Every detail in your application and where it came from.</SheetDescription>
+                  <SheetTitle>What underwriting sees right now</SheetTitle>
+                  <SheetDescription>The lender-side view of this application, with the source of every detail.</SheetDescription>
                 </SheetHeader>
                 <AppFile />
               </SheetContent>
