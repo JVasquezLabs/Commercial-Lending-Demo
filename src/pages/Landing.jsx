@@ -4,6 +4,7 @@ import { ArrowRight, BriefcaseBusiness, Search, Timer, FileX2, Keyboard, ScrollT
 import Logo from '@/components/app/Logo'
 import SourceBadge from '@/components/app/SourceBadge'
 import { DemoBanner } from '@/components/app/AppShell'
+import DemoPanel from '@/components/app/DemoPanel'
 import { VISIBLE_SCENARIOS } from '@/scenarios'
 import { STEPS } from '@/state/flow'
 import { money, tenureLabel, monthsBetween } from '@/lib/format'
@@ -62,7 +63,7 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-white">
       <DemoBanner />
-      <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/90 backdrop-blur">
+      <header className="sticky top-8 z-30 border-b border-slate-100 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Logo />
           <div className="flex items-center gap-2">
@@ -144,7 +145,7 @@ export default function Landing() {
       </section>
 
       {/* Scenarios */}
-      <section id="scenarios" className="scroll-mt-20 border-t border-slate-100 bg-[#FAFBFE]">
+      <section id="scenarios" className="scroll-mt-28 border-t border-slate-100 bg-[#FAFBFE]">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <motion.div {...fade} className="max-w-2xl space-y-3">
             {VISIBLE_SCENARIOS.length > 1 ? (
@@ -306,6 +307,7 @@ export default function Landing() {
           </p>
         </div>
       </footer>
+      <DemoPanel />
     </div>
   )
 }

@@ -49,13 +49,13 @@ export default function ResetDemo({ variant = 'header', className, onDone }) {
       onClick={click}
       title="Clear all demo data and start over"
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition',
         armed ? 'border-rose-300 bg-rose-50 text-rose-700' : 'border-slate-200 text-ink hover:bg-slate-50',
         className,
       )}
     >
       <RotateCcw className="h-3.5 w-3.5" />
-      {armed ? 'Confirm reset' : 'Reset demo'}
+      {armed ? 'Confirm' : <><span className="sm:hidden">Reset</span><span className="hidden sm:inline">Reset demo</span></>}
     </button>
   )
 }

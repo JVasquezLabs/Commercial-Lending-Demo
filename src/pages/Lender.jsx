@@ -200,7 +200,7 @@ export default function Lender() {
       </div>
 
       {/* Section tabs */}
-      <nav className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur" aria-label="Sections">
+      <nav className="sticky top-8 z-30 border-b border-slate-200 bg-white/95 backdrop-blur" aria-label="Sections">
         <div role="tablist" className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 sm:px-6">
           {SECTIONS.map(({ id, label, icon: Icon }) => {
             const active = tab === id

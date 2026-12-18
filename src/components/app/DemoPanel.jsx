@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { SlidersHorizontal, Zap, Landmark, ChevronRight } from 'lucide-react'
+import { Zap, Landmark, ChevronRight } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
 import { useStore } from '@/state/store'
@@ -11,10 +11,16 @@ import { SourceLegend } from './SourceBadge'
 import ResetDemo from './ResetDemo'
 import { cn } from '@/lib/utils'
 
+const OPEN_EVENT = 'cld:open-demo-panel'
+
+/** Opens the demo panel from anywhere (the banner's "Demo settings" link). */
+// eslint-disable-next-line react-refresh/only-export-components
+export const openDemoPanel = () => window.dispatchEvent(new Event(OPEN_EVENT))
+
 const ACCENT = { emerald: 'bg-emerald-500', amber: 'bg-amber-500', rose: 'bg-rose-500' }
 
 export default function DemoPanel() {
-  const { state, scenario, reset, jump, patch } = useStore()
+  const { state, reset, jump, patch } = useStore()
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   const [plaidAvailable, setPlaidAvailable] = useState(false)
@@ -28,22 +34,17 @@ export default function DemoPanel() {
     const onKey = (e) => {
       if (e.shiftKey && e.key.toLowerCase() === 'd' && !['INPUT', 'TEXTAREA'].includes(e.target.tagName)) setOpen((o) => !o)
     }
+    const onOpen = () => setOpen(true)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    window.addEventListener(OPEN_EVENT, onOpen)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener(OPEN_EVENT, onOpen)
+    }
   }, [])
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="fixed bottom-[88px] right-4 z-40 inline-flex items-center gap-2 rounded-full bg-ink/90 px-3.5 py-2 text-xs font-semibold text-white shadow-lift backdrop-blur transition hover:bg-ink sm:bottom-5"
-        aria-label="Open demo controls"
-      >
-        <SlidersHorizontal className="h-3.5 w-3.5" />
-        Demo
-        <span className={cn('h-2 w-2 rounded-full', ACCENT[scenario.accent])} />
-      </button>
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent className="w-full overflow-y-auto sm:max-w-md">
