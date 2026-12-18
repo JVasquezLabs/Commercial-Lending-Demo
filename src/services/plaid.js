@@ -53,9 +53,9 @@ export async function connectWithPlaid() {
 // ── Asset Report (lender view) ────────────────────────────────────────────────
 
 /** Creates a Sandbox Asset Report and polls until Plaid finishes building it. */
-export async function generateAssetReport({ onStep } = {}) {
+export async function generateAssetReport({ scenarioId, onStep } = {}) {
   onStep?.(0)
-  const { asset_report_token } = await post('asset-report-create')
+  const { asset_report_token } = await post('asset-report-create', { scenarioId })
   onStep?.(1)
   for (let i = 0; i < 20; i += 1) {
     const data = await post('asset-report-get', { asset_report_token })

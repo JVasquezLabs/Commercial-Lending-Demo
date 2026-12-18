@@ -1,0 +1,965 @@
+{
+  "override_accounts": [
+    {
+      "type": "depository",
+      "subtype": "checking",
+      "starting_balance": 71200,
+      "currency": "USD",
+      "meta": {
+        "name": "Operating Checking",
+        "official_name": "Summit Ridge Landscaping Inc. Operating Checking",
+        "mask": "7730"
+      },
+      "transactions": [
+        {
+          "date_transacted": "2026-06-01",
+          "date_posted": "2026-06-01",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-06-02",
+          "date_posted": "2026-06-02",
+          "currency": "USD",
+          "amount": -17087.7,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-06-04",
+          "date_posted": "2026-06-04",
+          "currency": "USD",
+          "amount": 15410.8,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-06-05",
+          "date_posted": "2026-06-05",
+          "currency": "USD",
+          "amount": -28311.09,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-06-05",
+          "date_posted": "2026-06-05",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-06-08",
+          "date_posted": "2026-06-08",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-06-09",
+          "date_posted": "2026-06-09",
+          "currency": "USD",
+          "amount": -20424.58,
+          "description": "MOBILE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-06-09",
+          "date_posted": "2026-06-09",
+          "currency": "USD",
+          "amount": 1240,
+          "description": "ALPINE TRUCK FINANCE"
+        },
+        {
+          "date_transacted": "2026-06-09",
+          "date_posted": "2026-06-09",
+          "currency": "USD",
+          "amount": 9800,
+          "description": "FRONT RANGE NURSERY SUPPLY"
+        },
+        {
+          "date_transacted": "2026-06-10",
+          "date_posted": "2026-06-10",
+          "currency": "USD",
+          "amount": 15410.8,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-06-12",
+          "date_posted": "2026-06-12",
+          "currency": "USD",
+          "amount": -18882.72,
+          "description": "ACH CREDIT HIGHLANDS PROPERTY MGMT"
+        },
+        {
+          "date_transacted": "2026-06-15",
+          "date_posted": "2026-06-15",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-06-16",
+          "date_posted": "2026-06-16",
+          "currency": "USD",
+          "amount": 15410.8,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-06-17",
+          "date_posted": "2026-06-17",
+          "currency": "USD",
+          "amount": -26561.77,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-06-19",
+          "date_posted": "2026-06-19",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-06-22",
+          "date_posted": "2026-06-22",
+          "currency": "USD",
+          "amount": -21694.1,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-06-22",
+          "date_posted": "2026-06-22",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-06-22",
+          "date_posted": "2026-06-22",
+          "currency": "USD",
+          "amount": 15410.8,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-06-24",
+          "date_posted": "2026-06-24",
+          "currency": "USD",
+          "amount": -21512.95,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-06-26",
+          "date_posted": "2026-06-26",
+          "currency": "USD",
+          "amount": 15410.8,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-06-29",
+          "date_posted": "2026-06-29",
+          "currency": "USD",
+          "amount": -27925.09,
+          "description": "MOBILE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-06-29",
+          "date_posted": "2026-06-29",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-06-30",
+          "date_posted": "2026-06-30",
+          "currency": "USD",
+          "amount": 31056,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        },
+        {
+          "date_transacted": "2026-07-02",
+          "date_posted": "2026-07-02",
+          "currency": "USD",
+          "amount": -18586.79,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-07-06",
+          "date_posted": "2026-07-06",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-07-06",
+          "date_posted": "2026-07-06",
+          "currency": "USD",
+          "amount": 14537.6,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-07-07",
+          "date_posted": "2026-07-07",
+          "currency": "USD",
+          "amount": -21626.88,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-07-07",
+          "date_posted": "2026-07-07",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-07-09",
+          "date_posted": "2026-07-09",
+          "currency": "USD",
+          "amount": 1240,
+          "description": "ALPINE TRUCK FINANCE"
+        },
+        {
+          "date_transacted": "2026-07-09",
+          "date_posted": "2026-07-09",
+          "currency": "USD",
+          "amount": 9800,
+          "description": "FRONT RANGE NURSERY SUPPLY"
+        },
+        {
+          "date_transacted": "2026-07-10",
+          "date_posted": "2026-07-10",
+          "currency": "USD",
+          "amount": -20483.16,
+          "description": "MOBILE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-07-10",
+          "date_posted": "2026-07-10",
+          "currency": "USD",
+          "amount": 14537.6,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-07-13",
+          "date_posted": "2026-07-13",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-07-15",
+          "date_posted": "2026-07-15",
+          "currency": "USD",
+          "amount": -19308.34,
+          "description": "ACH CREDIT HIGHLANDS PROPERTY MGMT"
+        },
+        {
+          "date_transacted": "2026-07-16",
+          "date_posted": "2026-07-16",
+          "currency": "USD",
+          "amount": 14537.6,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-07-17",
+          "date_posted": "2026-07-17",
+          "currency": "USD",
+          "amount": -22731.64,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-07-20",
+          "date_posted": "2026-07-20",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-07-21",
+          "date_posted": "2026-07-21",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-07-22",
+          "date_posted": "2026-07-22",
+          "currency": "USD",
+          "amount": -25818.56,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-07-22",
+          "date_posted": "2026-07-22",
+          "currency": "USD",
+          "amount": 14537.6,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-07-27",
+          "date_posted": "2026-07-27",
+          "currency": "USD",
+          "amount": -20776.09,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-07-27",
+          "date_posted": "2026-07-27",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-07-28",
+          "date_posted": "2026-07-28",
+          "currency": "USD",
+          "amount": 14537.6,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-07-30",
+          "date_posted": "2026-07-30",
+          "currency": "USD",
+          "amount": -21968.56,
+          "description": "MOBILE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-07-31",
+          "date_posted": "2026-07-31",
+          "currency": "USD",
+          "amount": 35672.02,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        },
+        {
+          "date_transacted": "2026-08-03",
+          "date_posted": "2026-08-03",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-08-04",
+          "date_posted": "2026-08-04",
+          "currency": "USD",
+          "amount": -25501.99,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-08-06",
+          "date_posted": "2026-08-06",
+          "currency": "USD",
+          "amount": -21757.23,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-08-06",
+          "date_posted": "2026-08-06",
+          "currency": "USD",
+          "amount": 13439.6,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-08-07",
+          "date_posted": "2026-08-07",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-08-10",
+          "date_posted": "2026-08-10",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-08-11",
+          "date_posted": "2026-08-11",
+          "currency": "USD",
+          "amount": -22904.73,
+          "description": "MOBILE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-08-11",
+          "date_posted": "2026-08-11",
+          "currency": "USD",
+          "amount": 1240,
+          "description": "ALPINE TRUCK FINANCE"
+        },
+        {
+          "date_transacted": "2026-08-11",
+          "date_posted": "2026-08-11",
+          "currency": "USD",
+          "amount": 9800,
+          "description": "FRONT RANGE NURSERY SUPPLY"
+        },
+        {
+          "date_transacted": "2026-08-12",
+          "date_posted": "2026-08-12",
+          "currency": "USD",
+          "amount": 13439.6,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-08-14",
+          "date_posted": "2026-08-14",
+          "currency": "USD",
+          "amount": -15829.97,
+          "description": "ACH CREDIT HIGHLANDS PROPERTY MGMT"
+        },
+        {
+          "date_transacted": "2026-08-17",
+          "date_posted": "2026-08-17",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-08-18",
+          "date_posted": "2026-08-18",
+          "currency": "USD",
+          "amount": -14692.42,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-08-18",
+          "date_posted": "2026-08-18",
+          "currency": "USD",
+          "amount": 13439.6,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-08-21",
+          "date_posted": "2026-08-21",
+          "currency": "USD",
+          "amount": -18355.33,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-08-21",
+          "date_posted": "2026-08-21",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-08-24",
+          "date_posted": "2026-08-24",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-08-24",
+          "date_posted": "2026-08-24",
+          "currency": "USD",
+          "amount": 13439.6,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-08-26",
+          "date_posted": "2026-08-26",
+          "currency": "USD",
+          "amount": -25170.4,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-08-28",
+          "date_posted": "2026-08-28",
+          "currency": "USD",
+          "amount": -20587.93,
+          "description": "MOBILE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-08-28",
+          "date_posted": "2026-08-28",
+          "currency": "USD",
+          "amount": 13439.6,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-08-31",
+          "date_posted": "2026-08-31",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-08-31",
+          "date_posted": "2026-08-31",
+          "currency": "USD",
+          "amount": 32312,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        },
+        {
+          "date_transacted": "2026-09-02",
+          "date_posted": "2026-09-02",
+          "currency": "USD",
+          "amount": -20434.91,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-09-04",
+          "date_posted": "2026-09-04",
+          "currency": "USD",
+          "amount": 10976,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-09-07",
+          "date_posted": "2026-09-07",
+          "currency": "USD",
+          "amount": -11842.64,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-09-07",
+          "date_posted": "2026-09-07",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-09-07",
+          "date_posted": "2026-09-07",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-09-09",
+          "date_posted": "2026-09-09",
+          "currency": "USD",
+          "amount": -15295.19,
+          "description": "MOBILE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-09-09",
+          "date_posted": "2026-09-09",
+          "currency": "USD",
+          "amount": 1240,
+          "description": "ALPINE TRUCK FINANCE"
+        },
+        {
+          "date_transacted": "2026-09-09",
+          "date_posted": "2026-09-09",
+          "currency": "USD",
+          "amount": 9800,
+          "description": "FRONT RANGE NURSERY SUPPLY"
+        },
+        {
+          "date_transacted": "2026-09-10",
+          "date_posted": "2026-09-10",
+          "currency": "USD",
+          "amount": 10976,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-09-14",
+          "date_posted": "2026-09-14",
+          "currency": "USD",
+          "amount": -10959.84,
+          "description": "ACH CREDIT HIGHLANDS PROPERTY MGMT"
+        },
+        {
+          "date_transacted": "2026-09-14",
+          "date_posted": "2026-09-14",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-09-16",
+          "date_posted": "2026-09-16",
+          "currency": "USD",
+          "amount": 10976,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-09-17",
+          "date_posted": "2026-09-17",
+          "currency": "USD",
+          "amount": -18438.26,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-09-21",
+          "date_posted": "2026-09-21",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-09-21",
+          "date_posted": "2026-09-21",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-09-22",
+          "date_posted": "2026-09-22",
+          "currency": "USD",
+          "amount": -25405.72,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-09-22",
+          "date_posted": "2026-09-22",
+          "currency": "USD",
+          "amount": 10976,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-09-24",
+          "date_posted": "2026-09-24",
+          "currency": "USD",
+          "amount": -14106.23,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-09-28",
+          "date_posted": "2026-09-28",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-09-28",
+          "date_posted": "2026-09-28",
+          "currency": "USD",
+          "amount": 10976,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-09-29",
+          "date_posted": "2026-09-29",
+          "currency": "USD",
+          "amount": -23017.21,
+          "description": "MOBILE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-09-30",
+          "date_posted": "2026-09-30",
+          "currency": "USD",
+          "amount": 35480,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        },
+        {
+          "date_transacted": "2026-10-02",
+          "date_posted": "2026-10-02",
+          "currency": "USD",
+          "amount": -19286.33,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-10-05",
+          "date_posted": "2026-10-05",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-10-06",
+          "date_posted": "2026-10-06",
+          "currency": "USD",
+          "amount": 7022.4,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-10-07",
+          "date_posted": "2026-10-07",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-10-08",
+          "date_posted": "2026-10-08",
+          "currency": "USD",
+          "amount": -17208.84,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-10-09",
+          "date_posted": "2026-10-09",
+          "currency": "USD",
+          "amount": 1240,
+          "description": "ALPINE TRUCK FINANCE"
+        },
+        {
+          "date_transacted": "2026-10-09",
+          "date_posted": "2026-10-09",
+          "currency": "USD",
+          "amount": 9800,
+          "description": "FRONT RANGE NURSERY SUPPLY"
+        },
+        {
+          "date_transacted": "2026-10-12",
+          "date_posted": "2026-10-12",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-10-12",
+          "date_posted": "2026-10-12",
+          "currency": "USD",
+          "amount": 7022.4,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-10-14",
+          "date_posted": "2026-10-14",
+          "currency": "USD",
+          "amount": -19310.42,
+          "description": "MOBILE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-10-16",
+          "date_posted": "2026-10-16",
+          "currency": "USD",
+          "amount": 7022.4,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-10-19",
+          "date_posted": "2026-10-19",
+          "currency": "USD",
+          "amount": -20225.91,
+          "description": "ACH CREDIT HIGHLANDS PROPERTY MGMT"
+        },
+        {
+          "date_transacted": "2026-10-19",
+          "date_posted": "2026-10-19",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-10-21",
+          "date_posted": "2026-10-21",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-10-22",
+          "date_posted": "2026-10-22",
+          "currency": "USD",
+          "amount": 7022.4,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-10-23",
+          "date_posted": "2026-10-23",
+          "currency": "USD",
+          "amount": -15674.72,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-10-26",
+          "date_posted": "2026-10-26",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-10-28",
+          "date_posted": "2026-10-28",
+          "currency": "USD",
+          "amount": 7022.4,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-10-29",
+          "date_posted": "2026-10-29",
+          "currency": "USD",
+          "amount": -12493.78,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-10-30",
+          "date_posted": "2026-10-30",
+          "currency": "USD",
+          "amount": 29548,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        },
+        {
+          "date_transacted": "2026-11-02",
+          "date_posted": "2026-11-02",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-11-04",
+          "date_posted": "2026-11-04",
+          "currency": "USD",
+          "amount": -12166.18,
+          "description": "ACH CREDIT CHERRY CREEK HOA"
+        },
+        {
+          "date_transacted": "2026-11-05",
+          "date_posted": "2026-11-05",
+          "currency": "USD",
+          "amount": 2922.8,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-11-06",
+          "date_posted": "2026-11-06",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-11-09",
+          "date_posted": "2026-11-09",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-11-10",
+          "date_posted": "2026-11-10",
+          "currency": "USD",
+          "amount": -9437.06,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-11-10",
+          "date_posted": "2026-11-10",
+          "currency": "USD",
+          "amount": 1240,
+          "description": "ALPINE TRUCK FINANCE"
+        },
+        {
+          "date_transacted": "2026-11-10",
+          "date_posted": "2026-11-10",
+          "currency": "USD",
+          "amount": 9800,
+          "description": "FRONT RANGE NURSERY SUPPLY"
+        },
+        {
+          "date_transacted": "2026-11-11",
+          "date_posted": "2026-11-11",
+          "currency": "USD",
+          "amount": 2922.8,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-11-14",
+          "date_posted": "2026-11-14",
+          "currency": "USD",
+          "amount": 36,
+          "description": "OVERDRAFT ITEM FEE"
+        },
+        {
+          "date_transacted": "2026-11-16",
+          "date_posted": "2026-11-16",
+          "currency": "USD",
+          "amount": -15178.43,
+          "description": "MOBILE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-11-16",
+          "date_posted": "2026-11-16",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-11-17",
+          "date_posted": "2026-11-17",
+          "currency": "USD",
+          "amount": 2922.8,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-11-20",
+          "date_posted": "2026-11-20",
+          "currency": "USD",
+          "amount": -22644.63,
+          "description": "ACH CREDIT HIGHLANDS PROPERTY MGMT"
+        },
+        {
+          "date_transacted": "2026-11-20",
+          "date_posted": "2026-11-20",
+          "currency": "USD",
+          "amount": 18400,
+          "description": "ADP PAYROLL"
+        },
+        {
+          "date_transacted": "2026-11-23",
+          "date_posted": "2026-11-23",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-11-23",
+          "date_posted": "2026-11-23",
+          "currency": "USD",
+          "amount": 2922.8,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-11-26",
+          "date_posted": "2026-11-26",
+          "currency": "USD",
+          "amount": -11473.71,
+          "description": "SQUARE DEPOSIT"
+        },
+        {
+          "date_transacted": "2026-11-27",
+          "date_posted": "2026-11-27",
+          "currency": "USD",
+          "amount": 2922.8,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-11-30",
+          "date_posted": "2026-11-30",
+          "currency": "USD",
+          "amount": 1850,
+          "description": "NORTHGATE CAPITAL ACH DEBIT"
+        },
+        {
+          "date_transacted": "2026-11-30",
+          "date_posted": "2026-11-30",
+          "currency": "USD",
+          "amount": 20396.01,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        }
+      ],
+      "identity": {
+        "names": [
+          "Summit Ridge Landscaping Inc.",
+          "Marcus Reed"
+        ],
+        "addresses": [
+          {
+            "primary": true,
+            "data": {
+              "street": "7300 Pecos St",
+              "city": "Unit B",
+              "region": "Denver",
+              "country": "US"
+            }
+          }
+        ],
+        "emails": [
+          {
+            "primary": true,
+            "type": "primary",
+            "data": "marcus@summitridge.example"
+          }
+        ],
+        "phone_numbers": [
+          {
+            "primary": true,
+            "type": "work",
+            "data": "+15550104419"
+          }
+        ]
+      }
+    }
+  ]
+}

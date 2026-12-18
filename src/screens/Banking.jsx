@@ -89,7 +89,7 @@ export function Bank() {
       </Card>
       {live ? (
         <DemoHint>
-          Live mode: real Plaid Link opens in <span className="font-semibold">Sandbox</span>. Pick any bank and sign in with <span className="font-mono font-semibold">user_good</span> / <span className="font-mono font-semibold">pass_good</span>. If Plaid asks for a code, use <span className="font-mono font-semibold">1234</span>.
+          Live mode: real Plaid Link opens in <span className="font-semibold">Sandbox</span>. Pick any non-OAuth bank (e.g. First Platypus Bank) and sign in with username <span className="font-mono font-semibold">{scenario.plaidUsername}</span> and any password. That test user holds {scenario.business.dba}’s accounts. Not set up yet? <span className="font-mono font-semibold">user_good</span> / <span className="font-mono font-semibold">pass_good</span> works with Plaid’s generic test data.
         </DemoHint>
       ) : (
         <DemoHint>This opens a simulated Plaid-style connection. You’ll pick a fictional bank and use demo credentials shown on screen.</DemoHint>
@@ -280,7 +280,7 @@ export function BankSummary() {
         From {a.transactionCount.toLocaleString()} transactions in your {state.bank.accountName} (•••• {state.bank.accountMask}). Nothing to type in.
       </ScreenHeader>
 
-      {state.bank.live && <LivePlaidCard live={state.bank.live} institution={state.bank.institution} />}
+      {state.bank.live && <LivePlaidCard live={state.bank.live} institution={state.bank.institution} scenario={scenario} />}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {kpis.map((k) => (
@@ -380,7 +380,9 @@ export function BankSummary() {
   )
 }
 
-function LivePlaidCard({ live, institution }) {
+function LivePlaidCard({ live, institution, scenario }) {
+  // Did the borrower sign in as this scenario's custom test user, or Plaid's generic one?
+  const custom = live.accounts.some((a) => scenario.banking.accounts.some((x) => x.mask === a.mask))
   return (
     <Card className="space-y-4 border-brand-200">
       <div className="flex items-start justify-between gap-3">
@@ -403,11 +405,19 @@ function LivePlaidCard({ live, institution }) {
       </ul>
       <div className="flex gap-3 rounded-xl bg-slate-50 p-3.5 text-[13px] leading-relaxed text-ink-soft">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
-        <p>
-          <span className="font-semibold text-ink">Why these look like personal accounts: </span>
-          Plaid’s Sandbox only provides consumer-style test banks, not business accounts. The connection above is real; the cash-flow analysis below uses this scenario’s synthetic business history so the story stays consistent.
-          {live.transactionCount ? ` Plaid returned ${live.transactionCount} test transactions.` : ''}
-        </p>
+        {custom ? (
+          <p>
+            <span className="font-semibold text-ink">Plaid test user loaded with {scenario.business.dba}’s data. </span>
+            The accounts, owners and transactions above came back from Plaid Sandbox. They’re the same synthetic data the cash-flow analysis below is built on.
+            {live.transactionCount ? ` Plaid returned ${live.transactionCount} transactions.` : ''}
+          </p>
+        ) : (
+          <p>
+            <span className="font-semibold text-ink">Why these look like personal accounts: </span>
+            This used Plaid’s generic Sandbox user, which only has consumer-style test accounts. Sign in as <span className="font-mono">{scenario.plaidUsername}</span> to see {scenario.business.dba}’s business accounts. The analysis below uses this scenario’s synthetic business history either way.
+            {live.transactionCount ? ` Plaid returned ${live.transactionCount} test transactions.` : ''}
+          </p>
+        )}
       </div>
     </Card>
   )

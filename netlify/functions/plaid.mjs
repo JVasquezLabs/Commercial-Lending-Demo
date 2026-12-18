@@ -7,6 +7,8 @@
 // Always talks to Plaid Sandbox. There is deliberately no production path:
 // this demo must never touch real bank data.
 
+import { PLAID_USERS } from './_plaid-users.mjs'
+
 const PLAID_BASE = 'https://sandbox.plaid.com'
 
 const json = (status, body) =>
@@ -40,6 +42,25 @@ async function plaid(path, body) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
+// Only this site's own pages may call the write actions. Netlify sets URL,
+// DEPLOY_URL and DEPLOY_PRIME_URL; *.netlify.app covers the default subdomain
+// and deploy previews. Locally (no URL set) everything is allowed.
+function originAllowed(req) {
+  const site = process.env.URL
+  if (!site) return true
+  const origin = req.headers.get('origin')
+  if (!origin) return false
+  try {
+    const host = new URL(origin).hostname
+    const allowed = [site, process.env.DEPLOY_URL, process.env.DEPLOY_PRIME_URL]
+      .filter(Boolean)
+      .map((u) => new URL(u).hostname)
+    return allowed.includes(host) || host.endsWith('.netlify.app')
+  } catch {
+    return false
+  }
+}
+
 export default async (req) => {
   const url = new URL(req.url)
   const action = url.searchParams.get('action')
@@ -47,6 +68,7 @@ export default async (req) => {
   if (action === 'status') return json(200, { available: !!credentials(), environment: 'sandbox' })
   if (!credentials()) return json(503, { error: 'Plaid Sandbox is not configured for this site.' })
   if (req.method !== 'POST') return json(405, { error: 'Use POST.' })
+  if (!originAllowed(req)) return json(403, { error: 'Forbidden.' })
 
   try {
     if (action === 'link-token') {
@@ -101,14 +123,20 @@ export default async (req) => {
     // Creates a throwaway Sandbox Item server-side (no Link needed) and starts
     // an Asset Report. Plaid builds reports asynchronously, so the browser polls.
     if (action === 'asset-report-create') {
+      const body = await req.json().catch(() => ({}))
+      const config = PLAID_USERS[body.scenarioId]
       const { public_token } = await plaid('/sandbox/public_token/create', {
         institution_id: 'ins_109508', // Plaid's "First Platypus Bank" test institution
         initial_products: ['assets'],
+        // Load the scenario's synthetic business (accounts, owners, 6 months of
+        // transactions) as a Plaid custom Sandbox user. Falls back to Plaid's
+        // default test user for an unknown scenario.
+        ...(config && { options: { override_username: 'user_custom', override_password: JSON.stringify(config) } }),
       })
       const { access_token } = await plaid('/item/public_token/exchange', { public_token })
       const report = await plaid('/asset_report/create', {
         access_tokens: [access_token],
-        days_requested: 90,
+        days_requested: 180,
         options: { client_report_id: `demo-${crypto.randomUUID()}` },
       })
       return json(200, { asset_report_token: report.asset_report_token })

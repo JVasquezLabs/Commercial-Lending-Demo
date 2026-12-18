@@ -47,6 +47,9 @@ export default {
 
   credit: { score: 701, bureau: 'Synthetic bureau', utilization: 0.41, derogatories: 0, inquiries6mo: 3, businessScore: 68 },
 
+  // Plaid Sandbox custom test user (create once in the Plaid Dashboard; see plaid/README.md)
+  plaidUsername: 'cld_summitridge',
+
   banking: {
     institution: { id: 'summit-national', name: 'Summit National Bank' },
     accounts: [{ id: 'chk', name: 'Operating Checking', mask: '7730', type: 'checking', balance: 58740 }],

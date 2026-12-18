@@ -12,7 +12,7 @@ const STEPS = ['Connecting to the bank data provider', 'Building the Asset Repor
 const INSIDE = [
   { icon: UserRoundCheck, title: 'Account ownership', body: 'Names on each account, matched to the applicant' },
   { icon: LineChart, title: 'Balance history', body: 'Current and daily historical balances' },
-  { icon: ListOrdered, title: '90 days of transactions', body: 'Categorized and timestamped' },
+  { icon: ListOrdered, title: 'Transaction history', body: 'Up to six months, categorized and timestamped' },
   { icon: ArrowDownUp, title: 'Inflows & outflows', body: 'Totals for the reporting period' },
 ]
 
@@ -104,7 +104,7 @@ export default function AssetReportPanel() {
     setStep(0)
     try {
       if (plaid) {
-        const r = await generateAssetReport({ onStep: setStep })
+        const r = await generateAssetReport({ scenarioId: scenario.id, onStep: setStep })
         setReport({ source: 'plaid', ...r })
       } else {
         await delay(1200)
@@ -193,7 +193,7 @@ export default function AssetReportPanel() {
                 </button>
                 <p className="text-xs leading-relaxed text-ink-muted">
                   {plaid
-                    ? 'Live call to Plaid Sandbox. Usually 10–30 seconds.'
+                    ? `Live call to Plaid Sandbox with ${scenario.business.dba}’s test user. Usually 10–30 seconds.`
                     : `Simulated from ${scenario.business.dba}’s synthetic bank data.`}
                 </p>
               </div>
@@ -298,7 +298,7 @@ export default function AssetReportPanel() {
               <div className="flex gap-2.5 rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-ink-soft">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />
                 {report.source === 'plaid'
-                  ? `Live from Plaid Sandbox’s test bank, so accounts and owner names are Plaid test data rather than ${scenario.business.dba}.`
+                  ? `Live from Plaid Sandbox, using a test user loaded with ${scenario.business.dba}’s synthetic accounts, owners and six months of transactions.`
                   : `Simulated from ${scenario.business.dba}’s synthetic bank data. On the Netlify deployment with Plaid keys, this calls Plaid Sandbox and includes Plaid’s PDF.`}
               </div>
 

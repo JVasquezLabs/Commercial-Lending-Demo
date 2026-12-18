@@ -1,0 +1,849 @@
+{
+  "override_accounts": [
+    {
+      "type": "depository",
+      "subtype": "checking",
+      "starting_balance": 169400,
+      "currency": "USD",
+      "meta": {
+        "name": "Business Checking",
+        "official_name": "Harborline Coffee Roasters LLC Business Checking",
+        "mask": "4821"
+      },
+      "transactions": [
+        {
+          "date_transacted": "2026-06-01",
+          "date_posted": "2026-06-01",
+          "currency": "USD",
+          "amount": 14200,
+          "description": "WATERFRONT PROPERTIES LLC"
+        },
+        {
+          "date_transacted": "2026-06-02",
+          "date_posted": "2026-06-02",
+          "currency": "USD",
+          "amount": -17200.26,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-06-04",
+          "date_posted": "2026-06-04",
+          "currency": "USD",
+          "amount": 7122.3,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-06-05",
+          "date_posted": "2026-06-05",
+          "currency": "USD",
+          "amount": -36182.72,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-06-05",
+          "date_posted": "2026-06-05",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-06-09",
+          "date_posted": "2026-06-09",
+          "currency": "USD",
+          "amount": -31756.58,
+          "description": "ACH CREDIT CASCADE CAFE GROUP"
+        },
+        {
+          "date_transacted": "2026-06-09",
+          "date_posted": "2026-06-09",
+          "currency": "USD",
+          "amount": 38600,
+          "description": "ANDES GREEN COFFEE IMPORT"
+        },
+        {
+          "date_transacted": "2026-06-10",
+          "date_posted": "2026-06-10",
+          "currency": "USD",
+          "amount": 7122.3,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-06-12",
+          "date_posted": "2026-06-12",
+          "currency": "USD",
+          "amount": -18207.67,
+          "description": "SHOPIFY PAYOUT"
+        },
+        {
+          "date_transacted": "2026-06-16",
+          "date_posted": "2026-06-16",
+          "currency": "USD",
+          "amount": 7122.3,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-06-17",
+          "date_posted": "2026-06-17",
+          "currency": "USD",
+          "amount": -22517.37,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-06-19",
+          "date_posted": "2026-06-19",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-06-22",
+          "date_posted": "2026-06-22",
+          "currency": "USD",
+          "amount": -32469.07,
+          "description": "ACH CREDIT PDX OFFICE COFFEE CO"
+        },
+        {
+          "date_transacted": "2026-06-22",
+          "date_posted": "2026-06-22",
+          "currency": "USD",
+          "amount": 7122.3,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-06-24",
+          "date_posted": "2026-06-24",
+          "currency": "USD",
+          "amount": -19683.83,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-06-26",
+          "date_posted": "2026-06-26",
+          "currency": "USD",
+          "amount": 7122.3,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-06-29",
+          "date_posted": "2026-06-29",
+          "currency": "USD",
+          "amount": -23282.51,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-06-30",
+          "date_posted": "2026-06-30",
+          "currency": "USD",
+          "amount": 32388.51,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        },
+        {
+          "date_transacted": "2026-07-01",
+          "date_posted": "2026-07-01",
+          "currency": "USD",
+          "amount": 14200,
+          "description": "WATERFRONT PROPERTIES LLC"
+        },
+        {
+          "date_transacted": "2026-07-02",
+          "date_posted": "2026-07-02",
+          "currency": "USD",
+          "amount": -28898.05,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-07-06",
+          "date_posted": "2026-07-06",
+          "currency": "USD",
+          "amount": 8250.9,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-07-07",
+          "date_posted": "2026-07-07",
+          "currency": "USD",
+          "amount": -30533,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-07-07",
+          "date_posted": "2026-07-07",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-07-09",
+          "date_posted": "2026-07-09",
+          "currency": "USD",
+          "amount": 38600,
+          "description": "ANDES GREEN COFFEE IMPORT"
+        },
+        {
+          "date_transacted": "2026-07-10",
+          "date_posted": "2026-07-10",
+          "currency": "USD",
+          "amount": -29917.91,
+          "description": "ACH CREDIT CASCADE CAFE GROUP"
+        },
+        {
+          "date_transacted": "2026-07-10",
+          "date_posted": "2026-07-10",
+          "currency": "USD",
+          "amount": 8250.9,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-07-15",
+          "date_posted": "2026-07-15",
+          "currency": "USD",
+          "amount": -17472.22,
+          "description": "SHOPIFY PAYOUT"
+        },
+        {
+          "date_transacted": "2026-07-16",
+          "date_posted": "2026-07-16",
+          "currency": "USD",
+          "amount": 8250.9,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-07-17",
+          "date_posted": "2026-07-17",
+          "currency": "USD",
+          "amount": -19313.25,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-07-21",
+          "date_posted": "2026-07-21",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-07-22",
+          "date_posted": "2026-07-22",
+          "currency": "USD",
+          "amount": -32787.25,
+          "description": "ACH CREDIT PDX OFFICE COFFEE CO"
+        },
+        {
+          "date_transacted": "2026-07-22",
+          "date_posted": "2026-07-22",
+          "currency": "USD",
+          "amount": 8250.9,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-07-27",
+          "date_posted": "2026-07-27",
+          "currency": "USD",
+          "amount": -18261.57,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-07-28",
+          "date_posted": "2026-07-28",
+          "currency": "USD",
+          "amount": 8250.9,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-07-30",
+          "date_posted": "2026-07-30",
+          "currency": "USD",
+          "amount": -30716.75,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-07-31",
+          "date_posted": "2026-07-31",
+          "currency": "USD",
+          "amount": 23545.5,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        },
+        {
+          "date_transacted": "2026-08-03",
+          "date_posted": "2026-08-03",
+          "currency": "USD",
+          "amount": 14200,
+          "description": "WATERFRONT PROPERTIES LLC"
+        },
+        {
+          "date_transacted": "2026-08-04",
+          "date_posted": "2026-08-04",
+          "currency": "USD",
+          "amount": -22132.59,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-08-06",
+          "date_posted": "2026-08-06",
+          "currency": "USD",
+          "amount": -31260.47,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-08-06",
+          "date_posted": "2026-08-06",
+          "currency": "USD",
+          "amount": 8678.4,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-08-07",
+          "date_posted": "2026-08-07",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-08-11",
+          "date_posted": "2026-08-11",
+          "currency": "USD",
+          "amount": -31949.24,
+          "description": "ACH CREDIT CASCADE CAFE GROUP"
+        },
+        {
+          "date_transacted": "2026-08-11",
+          "date_posted": "2026-08-11",
+          "currency": "USD",
+          "amount": 38600,
+          "description": "ANDES GREEN COFFEE IMPORT"
+        },
+        {
+          "date_transacted": "2026-08-12",
+          "date_posted": "2026-08-12",
+          "currency": "USD",
+          "amount": 8678.4,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-08-14",
+          "date_posted": "2026-08-14",
+          "currency": "USD",
+          "amount": -27702.71,
+          "description": "SHOPIFY PAYOUT"
+        },
+        {
+          "date_transacted": "2026-08-18",
+          "date_posted": "2026-08-18",
+          "currency": "USD",
+          "amount": -27019.92,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-08-18",
+          "date_posted": "2026-08-18",
+          "currency": "USD",
+          "amount": 8678.4,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-08-21",
+          "date_posted": "2026-08-21",
+          "currency": "USD",
+          "amount": -17842.9,
+          "description": "ACH CREDIT PDX OFFICE COFFEE CO"
+        },
+        {
+          "date_transacted": "2026-08-21",
+          "date_posted": "2026-08-21",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-08-24",
+          "date_posted": "2026-08-24",
+          "currency": "USD",
+          "amount": 8678.4,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-08-26",
+          "date_posted": "2026-08-26",
+          "currency": "USD",
+          "amount": -33309.18,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-08-28",
+          "date_posted": "2026-08-28",
+          "currency": "USD",
+          "amount": -19182.99,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-08-28",
+          "date_posted": "2026-08-28",
+          "currency": "USD",
+          "amount": 8678.4,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-08-31",
+          "date_posted": "2026-08-31",
+          "currency": "USD",
+          "amount": 24808,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        },
+        {
+          "date_transacted": "2026-09-01",
+          "date_posted": "2026-09-01",
+          "currency": "USD",
+          "amount": 14200,
+          "description": "WATERFRONT PROPERTIES LLC"
+        },
+        {
+          "date_transacted": "2026-09-02",
+          "date_posted": "2026-09-02",
+          "currency": "USD",
+          "amount": -32058.56,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-09-04",
+          "date_posted": "2026-09-04",
+          "currency": "USD",
+          "amount": 7960.2,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-09-07",
+          "date_posted": "2026-09-07",
+          "currency": "USD",
+          "amount": -14891.08,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-09-07",
+          "date_posted": "2026-09-07",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-09-09",
+          "date_posted": "2026-09-09",
+          "currency": "USD",
+          "amount": -17261.14,
+          "description": "ACH CREDIT CASCADE CAFE GROUP"
+        },
+        {
+          "date_transacted": "2026-09-09",
+          "date_posted": "2026-09-09",
+          "currency": "USD",
+          "amount": 38600,
+          "description": "ANDES GREEN COFFEE IMPORT"
+        },
+        {
+          "date_transacted": "2026-09-10",
+          "date_posted": "2026-09-10",
+          "currency": "USD",
+          "amount": 7960.2,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-09-14",
+          "date_posted": "2026-09-14",
+          "currency": "USD",
+          "amount": -25554.26,
+          "description": "SHOPIFY PAYOUT"
+        },
+        {
+          "date_transacted": "2026-09-16",
+          "date_posted": "2026-09-16",
+          "currency": "USD",
+          "amount": 7960.2,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-09-17",
+          "date_posted": "2026-09-17",
+          "currency": "USD",
+          "amount": -30687.93,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-09-21",
+          "date_posted": "2026-09-21",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-09-22",
+          "date_posted": "2026-09-22",
+          "currency": "USD",
+          "amount": -35470.86,
+          "description": "ACH CREDIT PDX OFFICE COFFEE CO"
+        },
+        {
+          "date_transacted": "2026-09-22",
+          "date_posted": "2026-09-22",
+          "currency": "USD",
+          "amount": 7960.2,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-09-24",
+          "date_posted": "2026-09-24",
+          "currency": "USD",
+          "amount": -27714.14,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-09-28",
+          "date_posted": "2026-09-28",
+          "currency": "USD",
+          "amount": 7960.2,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-09-29",
+          "date_posted": "2026-09-29",
+          "currency": "USD",
+          "amount": -22562.03,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-09-30",
+          "date_posted": "2026-09-30",
+          "currency": "USD",
+          "amount": 33299,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        },
+        {
+          "date_transacted": "2026-10-01",
+          "date_posted": "2026-10-01",
+          "currency": "USD",
+          "amount": 14200,
+          "description": "WATERFRONT PROPERTIES LLC"
+        },
+        {
+          "date_transacted": "2026-10-02",
+          "date_posted": "2026-10-02",
+          "currency": "USD",
+          "amount": -24256.07,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-10-06",
+          "date_posted": "2026-10-06",
+          "currency": "USD",
+          "amount": 9088.8,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-10-07",
+          "date_posted": "2026-10-07",
+          "currency": "USD",
+          "amount": -22394.27,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-10-07",
+          "date_posted": "2026-10-07",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-10-09",
+          "date_posted": "2026-10-09",
+          "currency": "USD",
+          "amount": -35897.83,
+          "description": "ACH CREDIT CASCADE CAFE GROUP"
+        },
+        {
+          "date_transacted": "2026-10-09",
+          "date_posted": "2026-10-09",
+          "currency": "USD",
+          "amount": 38600,
+          "description": "ANDES GREEN COFFEE IMPORT"
+        },
+        {
+          "date_transacted": "2026-10-12",
+          "date_posted": "2026-10-12",
+          "currency": "USD",
+          "amount": 9088.8,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-10-14",
+          "date_posted": "2026-10-14",
+          "currency": "USD",
+          "amount": -25098.1,
+          "description": "SHOPIFY PAYOUT"
+        },
+        {
+          "date_transacted": "2026-10-16",
+          "date_posted": "2026-10-16",
+          "currency": "USD",
+          "amount": 9088.8,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-10-19",
+          "date_posted": "2026-10-19",
+          "currency": "USD",
+          "amount": -21019.43,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-10-21",
+          "date_posted": "2026-10-21",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-10-22",
+          "date_posted": "2026-10-22",
+          "currency": "USD",
+          "amount": -29788.91,
+          "description": "ACH CREDIT PDX OFFICE COFFEE CO"
+        },
+        {
+          "date_transacted": "2026-10-22",
+          "date_posted": "2026-10-22",
+          "currency": "USD",
+          "amount": 9088.8,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-10-26",
+          "date_posted": "2026-10-26",
+          "currency": "USD",
+          "amount": -28256.66,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-10-28",
+          "date_posted": "2026-10-28",
+          "currency": "USD",
+          "amount": 9088.8,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-10-29",
+          "date_posted": "2026-10-29",
+          "currency": "USD",
+          "amount": -26088.74,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-10-30",
+          "date_posted": "2026-10-30",
+          "currency": "USD",
+          "amount": 22356.01,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        },
+        {
+          "date_transacted": "2026-11-02",
+          "date_posted": "2026-11-02",
+          "currency": "USD",
+          "amount": 14200,
+          "description": "WATERFRONT PROPERTIES LLC"
+        },
+        {
+          "date_transacted": "2026-11-03",
+          "date_posted": "2026-11-03",
+          "currency": "USD",
+          "amount": -32853.54,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-11-05",
+          "date_posted": "2026-11-05",
+          "currency": "USD",
+          "amount": -39210.93,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-11-05",
+          "date_posted": "2026-11-05",
+          "currency": "USD",
+          "amount": 10063.5,
+          "description": "AMEX CARD PAYMENT"
+        },
+        {
+          "date_transacted": "2026-11-06",
+          "date_posted": "2026-11-06",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-11-10",
+          "date_posted": "2026-11-10",
+          "currency": "USD",
+          "amount": -17243.22,
+          "description": "ACH CREDIT CASCADE CAFE GROUP"
+        },
+        {
+          "date_transacted": "2026-11-10",
+          "date_posted": "2026-11-10",
+          "currency": "USD",
+          "amount": 38600,
+          "description": "ANDES GREEN COFFEE IMPORT"
+        },
+        {
+          "date_transacted": "2026-11-11",
+          "date_posted": "2026-11-11",
+          "currency": "USD",
+          "amount": 10063.5,
+          "description": "UTILITY PAYMENT"
+        },
+        {
+          "date_transacted": "2026-11-13",
+          "date_posted": "2026-11-13",
+          "currency": "USD",
+          "amount": -20371.25,
+          "description": "SHOPIFY PAYOUT"
+        },
+        {
+          "date_transacted": "2026-11-17",
+          "date_posted": "2026-11-17",
+          "currency": "USD",
+          "amount": -29763,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-11-17",
+          "date_posted": "2026-11-17",
+          "currency": "USD",
+          "amount": 10063.5,
+          "description": "INSURANCE PREMIUM"
+        },
+        {
+          "date_transacted": "2026-11-20",
+          "date_posted": "2026-11-20",
+          "currency": "USD",
+          "amount": -37275.45,
+          "description": "ACH CREDIT PDX OFFICE COFFEE CO"
+        },
+        {
+          "date_transacted": "2026-11-20",
+          "date_posted": "2026-11-20",
+          "currency": "USD",
+          "amount": 41850,
+          "description": "GUSTO PAYROLL"
+        },
+        {
+          "date_transacted": "2026-11-23",
+          "date_posted": "2026-11-23",
+          "currency": "USD",
+          "amount": 10063.5,
+          "description": "SUPPLIES PURCHASE"
+        },
+        {
+          "date_transacted": "2026-11-25",
+          "date_posted": "2026-11-25",
+          "currency": "USD",
+          "amount": -22247.12,
+          "description": "STRIPE TRANSFER"
+        },
+        {
+          "date_transacted": "2026-11-27",
+          "date_posted": "2026-11-27",
+          "currency": "USD",
+          "amount": -19535.49,
+          "description": "ACH CREDIT NEW SEASONS MARKET"
+        },
+        {
+          "date_transacted": "2026-11-27",
+          "date_posted": "2026-11-27",
+          "currency": "USD",
+          "amount": 10063.5,
+          "description": "SOFTWARE SUBSCRIPTIONS"
+        },
+        {
+          "date_transacted": "2026-11-30",
+          "date_posted": "2026-11-30",
+          "currency": "USD",
+          "amount": 24082.5,
+          "description": "ONLINE TRANSFER TO OWNER DISTRIBUTION"
+        }
+      ],
+      "identity": {
+        "names": [
+          "Harborline Coffee Roasters LLC",
+          "Maya Chen"
+        ],
+        "addresses": [
+          {
+            "primary": true,
+            "data": {
+              "street": "1180 SE Water Ave",
+              "city": "Portland",
+              "region": "OR",
+              "postal_code": "97214",
+              "country": "US"
+            }
+          }
+        ],
+        "emails": [
+          {
+            "primary": true,
+            "type": "primary",
+            "data": "maya@harborline.example"
+          }
+        ],
+        "phone_numbers": [
+          {
+            "primary": true,
+            "type": "work",
+            "data": "+15550102847"
+          }
+        ]
+      }
+    },
+    {
+      "type": "depository",
+      "subtype": "savings",
+      "starting_balance": 64000,
+      "currency": "USD",
+      "meta": {
+        "name": "Business Savings",
+        "official_name": "Harborline Coffee Roasters LLC Business Savings",
+        "mask": "9035"
+      },
+      "transactions": [],
+      "identity": {
+        "names": [
+          "Harborline Coffee Roasters LLC",
+          "Maya Chen"
+        ],
+        "addresses": [
+          {
+            "primary": true,
+            "data": {
+              "street": "1180 SE Water Ave",
+              "city": "Portland",
+              "region": "OR",
+              "postal_code": "97214",
+              "country": "US"
+            }
+          }
+        ],
+        "emails": [
+          {
+            "primary": true,
+            "type": "primary",
+            "data": "maya@harborline.example"
+          }
+        ],
+        "phone_numbers": [
+          {
+            "primary": true,
+            "type": "work",
+            "data": "+15550102847"
+          }
+        ]
+      }
+    }
+  ]
+}
