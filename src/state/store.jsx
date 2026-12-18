@@ -27,6 +27,7 @@ export function initialState(scenarioId = DEFAULT_SCENARIO, fast = false, bankMo
     screen: 'overview',
     fast,
     bankMode, // 'simulated' | 'plaid'
+    assetReport: null, // generated automatically after the bank connects; see services/assetReport.js
     role: 'owner', // applicants are assumed to be owners; ownership is confirmed against the registry
     tcpaConsent: false,
     phoneVerified: false,

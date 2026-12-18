@@ -7,6 +7,7 @@ import AppFile, { useApplicationFile } from './AppFile'
 import DemoPanel from './DemoPanel'
 import ResetDemo from './ResetDemo'
 import { useStore } from '@/state/store'
+import { useAutoAssetReport } from '@/services/assetReport'
 
 export function DemoBanner() {
   return (
@@ -19,6 +20,7 @@ export function DemoBanner() {
 
 export default function AppShell({ children }) {
   const { state } = useStore()
+  useAutoAssetReport()
   const { total } = useApplicationFile()
   const showRail = state.screen !== 'overview'
 

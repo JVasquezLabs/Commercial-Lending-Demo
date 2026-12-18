@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowLeft, CheckCircle2, AlertTriangle, XCircle, UserRound, Building2, Landmark, LineChart as LineChartIcon,
+  Loader2, ArrowLeft, CheckCircle2, AlertTriangle, XCircle, UserRound, Building2, Landmark, LineChart as LineChartIcon,
   Scale, FileText, Eye, Clock, CircleSlash, ScanText, MessageSquareQuote, Gauge, Fingerprint,
 } from 'lucide-react'
 import { ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
-import AssetReportPanel from '@/components/app/AssetReportPanel'
+import AssetReportPanel, { AssetReportPdfButton } from '@/components/app/AssetReportPanel'
+import { useAutoAssetReport } from '@/services/assetReport'
 import Logo from '@/components/app/Logo'
 import { DemoBanner } from '@/components/app/AppShell'
 import { useApplicationFile, FileSummary } from '@/components/app/AppFile'
@@ -18,7 +19,7 @@ import { IDENTITY_LABELS, BUSINESS_LABELS, PURPOSES, TIMELINES, STRUCTURES, labe
 import { ANSWER_LABELS } from '@/engine/questions'
 import { cadenceLabel } from '@/engine/banking'
 import { PRODUCTS, offerTerms } from '@/engine/underwriting'
-import { money, compactMoney, pct, signedPct, tenureLabel, monthLabel } from '@/lib/format'
+import { money, compactMoney, pct, signedPct, tenureLabel, monthLabel, formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 const STATUS = {
@@ -125,6 +126,7 @@ export default function Lender() {
   const store = useStore()
   const { state, scenario, decision, analysis, requirements, monthsInBusiness, jump } = store
   const [tab, setTab] = useState('principal')
+  useAutoAssetReport()
   const ready = {
     principal: !!state.identity,
     business: !!state.business?.confirmed,
@@ -615,6 +617,7 @@ function DocumentsSection({ state, scenario, requirements }) {
   }
   const { required, waived, shortCircuit } = requirements
   const received = required.filter((q) => state.docs[q.id]?.status === 'accepted').length
+  const ar = state.assetReport
   return (
     <Section
       id="documents"
@@ -681,13 +684,38 @@ function DocumentsSection({ state, scenario, requirements }) {
           })}
         </div>
       )}
-      <div className={cn(required.length > 0 && 'mt-6')}>
+      <div className={cn((required.length > 0 || shortCircuit) && 'mt-6')}>
+        <SubHead>Generated automatically</SubHead>
+        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ink text-white"><FileText className="h-5 w-5" /></span>
+            <div>
+              <p className="font-semibold text-ink">Asset Report · {scenario.business.legalName}</p>
+              <p className="text-xs text-ink-muted">
+                {ar?.source === 'plaid' ? 'Plaid Sandbox' : 'Simulated'} · from the bank connection · no borrower upload
+                {ar?.status === 'ready' && ar.created ? ` · generated ${formatDate(ar.created)}` : ''}
+              </p>
+            </div>
+          </div>
+          {ar?.status === 'ready' && ar.source === 'plaid' ? (
+            <AssetReportPdfButton report={ar} />
+          ) : ar?.status === 'ready' ? (
+            <span className="text-xs text-ink-muted">PDF available on the Netlify deployment (Plaid Sandbox)</span>
+          ) : ar?.status === 'error' ? (
+            <span className="text-xs font-medium text-rose-700">Generation failed. See the Assets tab.</span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted"><Loader2 className="h-3.5 w-3.5 animate-spin" />Generating…</span>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-6">
         <SubHead>Not requested</SubHead>
         <ul className="grid gap-2 md:grid-cols-3">
           {waived.map((w) => (
             <li key={w.title} className="rounded-xl bg-slate-50 p-3 text-sm">
               <p className="flex items-center gap-1.5 font-medium text-ink"><CircleSlash className="h-3.5 w-3.5 text-verified" />{w.title}</p>
-              <p className="mt-0.5 text-xs text-ink-muted">{w.why}</p>
+              <p className="mt-0.5 text-xs text-ink-muted">{w.why.replace(/^Your /, 'The borrower’s ').replace(/ your /g, ' the borrower’s ')}</p>
             </li>
           ))}
         </ul>
