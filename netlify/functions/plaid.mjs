@@ -97,6 +97,67 @@ export default async (req) => {
       })
     }
 
+    // ── Asset Report (lender view) ───────────────────────────────────────────
+    // Creates a throwaway Sandbox Item server-side (no Link needed) and starts
+    // an Asset Report. Plaid builds reports asynchronously, so the browser polls.
+    if (action === 'asset-report-create') {
+      const { public_token } = await plaid('/sandbox/public_token/create', {
+        institution_id: 'ins_109508', // Plaid's "First Platypus Bank" test institution
+        initial_products: ['assets'],
+      })
+      const { access_token } = await plaid('/item/public_token/exchange', { public_token })
+      const report = await plaid('/asset_report/create', {
+        access_tokens: [access_token],
+        days_requested: 90,
+        options: { client_report_id: `demo-${crypto.randomUUID()}` },
+      })
+      return json(200, { asset_report_token: report.asset_report_token })
+    }
+
+    if (action === 'asset-report-get') {
+      const { asset_report_token } = await req.json()
+      if (!asset_report_token) return json(400, { error: 'Missing asset_report_token.' })
+      try {
+        const { report } = await plaid('/asset_report/get', { asset_report_token })
+        const items = report.items || []
+        return json(200, {
+          ready: true,
+          created: report.date_generated,
+          daysRequested: report.days_requested,
+          institutions: items.map((it) => ({
+            name: it.institution_name,
+            accounts: (it.accounts || []).map((a) => ({
+              name: a.name,
+              mask: a.mask,
+              subtype: a.subtype,
+              balance: a.balances?.current ?? null,
+              daysAvailable: a.days_available,
+              transactions: (a.transactions || []).length,
+              owners: (a.owners || []).flatMap((o) => o.names || []).slice(0, 2),
+            })),
+          })),
+        })
+      } catch (err) {
+        if (err.code === 'PRODUCT_NOT_READY') return json(200, { ready: false })
+        throw err
+      }
+    }
+
+    if (action === 'asset-report-pdf') {
+      const { asset_report_token } = await req.json()
+      if (!asset_report_token) return json(400, { error: 'Missing asset_report_token.' })
+      const res = await fetch(`${PLAID_BASE}/asset_report/pdf/get`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...credentials(), asset_report_token }),
+      })
+      if (!res.ok) return json(502, { error: 'Could not fetch the Asset Report PDF.' })
+      return new Response(await res.arrayBuffer(), {
+        status: 200,
+        headers: { 'content-type': 'application/pdf', 'cache-control': 'no-store' },
+      })
+    }
+
     return json(400, { error: 'Unknown action.' })
   } catch (err) {
     return json(502, { error: err.message, code: err.code || null })

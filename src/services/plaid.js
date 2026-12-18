@@ -49,3 +49,35 @@ export async function connectWithPlaid() {
   const data = await post('exchange', { public_token: publicToken })
   return { ...data, institutionName: metadata?.institution?.name || 'Plaid Sandbox bank' }
 }
+
+// ── Asset Report (lender view) ────────────────────────────────────────────────
+
+/** Creates a Sandbox Asset Report and polls until Plaid finishes building it. */
+export async function generateAssetReport({ onStatus } = {}) {
+  onStatus?.('Creating a Sandbox Item')
+  const { asset_report_token } = await post('asset-report-create')
+  onStatus?.('Plaid is generating the report')
+  for (let i = 0; i < 20; i += 1) {
+    const data = await post('asset-report-get', { asset_report_token })
+    if (data.ready) return { token: asset_report_token, ...data }
+    await new Promise((r) => setTimeout(r, 2500))
+  }
+  throw new Error('Plaid is still generating the report. Try again in a minute.')
+}
+
+/** Opens the Plaid-generated PDF in a new tab. */
+export async function openAssetReportPdf(token) {
+  const tab = window.open('', '_blank')
+  const res = await fetch(`${FN}?action=asset-report-pdf`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ asset_report_token: token }),
+  })
+  if (!res.ok) {
+    tab?.close()
+    throw new Error('Could not open the PDF.')
+  }
+  const url = URL.createObjectURL(await res.blob())
+  if (tab) tab.location.href = url
+  else window.location.href = url
+}

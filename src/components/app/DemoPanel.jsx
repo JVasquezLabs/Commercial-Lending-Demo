@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { SlidersHorizontal, RotateCcw, Zap, Landmark, ChevronRight } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
@@ -14,6 +15,7 @@ const ACCENT = { emerald: 'bg-emerald-500', amber: 'bg-amber-500', rose: 'bg-ros
 export default function DemoPanel() {
   const { state, scenario, reset, jump, patch } = useStore()
   const [open, setOpen] = useState(false)
+  const navigate = useNavigate()
   const [plaidAvailable, setPlaidAvailable] = useState(false)
 
   useEffect(() => {
@@ -84,11 +86,12 @@ export default function DemoPanel() {
             <section className="space-y-2">
               <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">Jump to step</h3>
               <div className="overflow-hidden rounded-xl border border-slate-200">
-                <JumpRow label="Start (overview)" onClick={() => { jump('overview'); setOpen(false) }} />
+                <JumpRow label="Start (overview)" onClick={() => { jump('overview'); navigate('/apply'); setOpen(false) }} />
                 {STEPS.map((s, i) => (
-                  <JumpRow key={s.id} label={`${i + 1}. ${s.label}`} hint={s.title} onClick={() => { jump(firstScreenOfStep(i)); setOpen(false) }} />
+                  <JumpRow key={s.id} label={`${i + 1}. ${s.label}`} hint={s.title} onClick={() => { jump(firstScreenOfStep(i)); navigate('/apply'); setOpen(false) }} />
                 ))}
-                <JumpRow label="Decision & offers" hint="Skip straight to the result" onClick={() => { jump('decision'); setOpen(false) }} />
+                <JumpRow label="Decision & offers" hint="Skip straight to the result" onClick={() => { jump('decision'); navigate('/apply'); setOpen(false) }} />
+                <JumpRow label="Underwriter view" hint="The lender’s side, with a Plaid Asset Report" onClick={() => { navigate('/lender'); setOpen(false) }} />
               </div>
               <p className="text-xs text-ink-muted">Earlier steps are completed with this scenario’s data.</p>
             </section>

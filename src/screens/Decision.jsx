@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { CheckCircle2, AlertTriangle, XCircle, ShieldCheck, ChevronDown, Star, ArrowUpRight, PenLine, Landmark, CalendarClock, PartyPopper, RotateCcw, ClipboardList } from 'lucide-react'
 import { Screen, ScreenHeader, Actions, PrimaryButton, SecondaryButton, Card } from '@/components/app/Screen'
@@ -226,6 +227,7 @@ export function Decision() {
           </div>
         </Card>
         <Factors factors={decision.factors} />
+        <Link to="/lender" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600">See this application as the underwriter <ArrowUpRight className="h-4 w-4" /></Link>
         <DemoHint action="Try scenario 1" onAction={() => reset('healthy')}>This is scenario 3. Use the Demo panel to switch borrowers.</DemoHint>
         <Actions back={false}>
           <SecondaryButton onClick={() => reset()}><RotateCcw className="h-4 w-4" />Start over</SecondaryButton>
@@ -277,6 +279,7 @@ export function Decision() {
       </div>
 
       <Factors factors={decision.factors} />
+      <Link to="/lender" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600">See this application as the underwriter <ArrowUpRight className="h-4 w-4" /></Link>
       <p className="text-[11px] leading-relaxed text-slate-400">
         Estimates for demonstration only, from a synthetic credit profile ({scenario.credit.score}) and illustrative pricing (tier {decision.tier}). Not an offer of credit.
       </p>
