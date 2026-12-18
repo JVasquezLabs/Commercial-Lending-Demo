@@ -529,15 +529,17 @@ function UnderwritingSection({ state, decision, questions, onDecide }) {
       <div className="overflow-x-auto rounded-xl border border-slate-200">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-left text-[11px] uppercase tracking-wide text-ink-muted">
-            <tr><th className="px-3.5 py-2 font-semibold">Factor</th><th className="px-3.5 py-2 font-semibold">Value</th><th className="px-3.5 py-2 font-semibold">Guideline</th><th className="px-3.5 py-2 font-semibold">Result</th></tr>
+            <tr><th className="px-3.5 py-2 font-semibold">Factor</th><th className="px-3.5 py-2 font-semibold">Value</th><th className="px-3.5 py-2 font-semibold">Guideline</th></tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {decision.factors.map((f) => (
               <tr key={f.id} className="align-top">
-                <td className="px-3.5 py-2.5"><p className="font-medium text-ink">{f.label}</p><p className="text-xs text-ink-muted">{f.explain}</p></td>
+                <td className="px-3.5 py-2.5">
+                  <p className="flex items-start gap-2 font-medium text-ink"><span className="mt-0.5 shrink-0">{ICON[f.status]}</span>{f.label}</p>
+                  <p className="pl-6 text-xs text-ink-muted">{f.explain.replace('from your connected account', 'from the connected account')}</p>
+                </td>
                 <td className="whitespace-nowrap px-3.5 py-2.5 font-semibold tabular text-ink">{f.value}</td>
                 <td className="px-3.5 py-2.5 text-xs text-ink-muted">{f.threshold}</td>
-                <td className="px-3.5 py-2.5">{ICON[f.status]}</td>
               </tr>
             ))}
           </tbody>
