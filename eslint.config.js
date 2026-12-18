@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist', 'archive/**/*'] },
+  { ignores: ['dist'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -36,7 +36,7 @@ export default [
     },
   },
   {
-    files: ['server/**/*.{js,jsx}', 'vite.config.js'],
+    files: ['vite.config.js', 'tailwind.config.js', 'postcss.config.js'],
     languageOptions: {
       globals: {
         ...globals.browser,
