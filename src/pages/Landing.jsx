@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, BriefcaseBusiness, Search, Timer, FileX2, Keyboard, ScrollText, Filter, BadgeCheck, Radio, CheckCheck, MessageCircleQuestion, Fingerprint, Building2, Landmark, ScanText, Gauge, Scale, FlaskConical } from 'lucide-react'
+import { ArrowRight, Eye, BriefcaseBusiness, Search, Timer, FileX2, Keyboard, ScrollText, Filter, BadgeCheck, Radio, CheckCheck, MessageCircleQuestion, Fingerprint, Building2, Landmark, ScanText, Gauge, Scale, FlaskConical } from 'lucide-react'
 import Logo from '@/components/app/Logo'
 import SourceBadge from '@/components/app/SourceBadge'
 import { DemoBanner } from '@/components/app/AppShell'
@@ -30,28 +30,48 @@ function HeroFile() {
     ['Amount requested', '$250,000', 'provided', 'Borrower'],
   ]
   return (
-    <div className="card-surface relative overflow-hidden p-5 shadow-lift">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-ink">What underwriting sees</p>
-        <span className="text-xs font-medium text-ink-muted">16 of 20 data points gathered automatically</span>
+    <figure className="space-y-3">
+      <div className="overflow-hidden rounded-2xl border-2 border-ink bg-white shadow-lift">
+        <div className="bg-ink px-5 py-4 text-white">
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-300">
+            <Eye className="h-3.5 w-3.5" /> Lender side · underwriter’s view
+          </p>
+          <p className="mt-1 text-[15px] font-semibold">What underwriting sees while Maya applies</p>
+          <p className="mt-2 flex items-center gap-2 text-[11px] font-medium text-slate-300">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            Live · borrower on step 4 of 5
+          </p>
+        </div>
+        <div className="p-5">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-ink">20 data points</p>
+            <span className="text-xs font-medium text-ink-muted">16 gathered automatically</span>
+          </div>
+          <div className="mt-2.5 flex h-1.5 overflow-hidden rounded-full bg-slate-100">
+            <div className="w-[65%] bg-verified" />
+            <div className="w-[15%] bg-extracted" />
+            <div className="w-[20%] bg-slate-400" />
+          </div>
+          <dl className="mt-3 divide-y divide-slate-100">
+            {rows.map(([k, v, src, via], i) => (
+              <motion.div key={k} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.12 }} className="flex items-center justify-between gap-3 py-2.5">
+                <div className="min-w-0">
+                  <dt className="text-[11px] text-ink-muted">{k}</dt>
+                  <dd className="truncate text-sm font-medium text-ink">{v}</dd>
+                </div>
+                <SourceBadge source={src} via={via} lender />
+              </motion.div>
+            ))}
+          </dl>
+        </div>
       </div>
-      <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-slate-100">
-        <div className="w-[65%] bg-verified" />
-        <div className="w-[15%] bg-extracted" />
-        <div className="w-[20%] bg-slate-400" />
-      </div>
-      <dl className="mt-4 divide-y divide-slate-100">
-        {rows.map(([k, v, s, via], i) => (
-          <motion.div key={k} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.12 }} className="flex items-center justify-between gap-3 py-2.5">
-            <div className="min-w-0">
-              <dt className="text-[11px] text-ink-muted">{k}</dt>
-              <dd className="truncate text-sm font-medium text-ink">{v}</dd>
-            </div>
-            <SourceBadge source={s} via={via} />
-          </motion.div>
-        ))}
-      </dl>
-    </div>
+      <figcaption className="px-1 text-xs leading-relaxed text-ink-muted">
+        Preview of the underwriter’s backend. The borrower never sees this. As they apply, each detail lands here tagged with where it came from.
+      </figcaption>
+    </figure>
   )
 }
 
