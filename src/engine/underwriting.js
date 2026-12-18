@@ -69,7 +69,7 @@ export function underwrite({ scenario, analysis, needs, answers, resolutions, mo
     status(revenue >= RULES.preferredAnnualRevenue, revenue >= RULES.minAnnualRevenue),
     `Based on ${analysis.monthsOfData} months of deposits from your connected account.`))
 
-  factors.push(factor('credit', 'Credit profile (soft check)', String(credit), `${RULES.minCredit}+`,
+  factors.push(factor('credit', 'Principal credit score (Experian soft pull)', String(credit), `${RULES.minCredit}+`,
     status(credit >= RULES.preferredCredit, credit >= RULES.minCredit),
     credit >= RULES.preferredCredit ? 'Strong payment history.' : credit >= RULES.minCredit ? 'Acceptable, priced accordingly.' : `Below the ${RULES.minCredit} minimum. Utilization ${pct(scenario.credit.utilization)}.`))
 

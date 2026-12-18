@@ -29,7 +29,7 @@ export function Review() {
           title="Evaluating your application"
           subtitle="Illustrative rules, not a real credit decision."
           steps={[
-            { label: 'Soft credit check', detail: 'No impact to your credit score (simulated)', ms: 1200 },
+            { label: 'Experian soft pull on principal', detail: 'No impact to your credit score (simulated)', ms: 1200 },
             { label: 'Measuring cash-flow stability', detail: 'Monthly deposits, balances and trends', ms: 1000 },
             { label: 'Calculating debt service coverage', detail: 'Existing payments plus the new one', ms: 1000 },
             { label: 'Applying eligibility rules', detail: 'Time in business, revenue, credit, returned items', ms: 1000 },

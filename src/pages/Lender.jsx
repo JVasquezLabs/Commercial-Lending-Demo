@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, CheckCircle2, AlertTriangle, XCircle, FileDown, Loader2, Landmark, ScrollText, MessageSquareQuote } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, AlertTriangle, XCircle, ScrollText, MessageSquareQuote } from 'lucide-react'
+import AssetReportPanel from '@/components/app/AssetReportPanel'
 import Logo from '@/components/app/Logo'
 import { DemoBanner } from '@/components/app/AppShell'
 import AppFile from '@/components/app/AppFile'
@@ -9,8 +9,7 @@ import ResetDemo from '@/components/app/ResetDemo'
 import SourceBadge from '@/components/app/SourceBadge'
 import { useStore } from '@/state/store'
 import { ANSWER_LABELS } from '@/engine/questions'
-import { checkPlaidAvailable, generateAssetReport, openAssetReportPdf } from '@/services/plaid'
-import { money, tenureLabel, formatDate } from '@/lib/format'
+import { money, tenureLabel } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 const STATUS = {
@@ -96,7 +95,7 @@ export default function Lender() {
                 ['Operating cash flow', `${money(analysis.cadsMonthly)}/mo`],
                 ['Existing debt service', analysis.existingDebtMonthly ? `${money(analysis.existingDebtMonthly)}/mo` : 'None'],
                 ['DSCR at request', decision.metrics.cads > 0 ? `${decision.metrics.dscr.toFixed(2)}×` : 'Negative'],
-                ['Credit score (soft)', String(decision.metrics.credit)],
+                ['Principal credit score (Experian soft pull)', String(decision.metrics.credit)],
                 ['Time in business', tenureLabel(monthsInBusiness)],
                 ['Returned items (90d)', String(analysis.nsf.count90d)],
                 ['Current balance', money(analysis.currentBalance)],
@@ -183,113 +182,5 @@ export default function Lender() {
       </main>
       <DemoPanel />
     </div>
-  )
-}
-
-function AssetReportPanel() {
-  const { state, scenario, analysis } = useStore()
-  const [available, setAvailable] = useState(null)
-  const [status, setStatus] = useState('')
-  const [report, setReport] = useState(null)
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-
-  useEffect(() => {
-    checkPlaidAvailable().then(setAvailable)
-  }, [])
-
-  const generate = async () => {
-    setError('')
-    setBusy(true)
-    try {
-      setReport(await generateAssetReport({ onStatus: setStatus }))
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setBusy(false)
-      setStatus('')
-    }
-  }
-
-  const openPdf = async () => {
-    try {
-      await openAssetReportPdf(report.token)
-    } catch (err) {
-      setError(err.message)
-    }
-  }
-
-  return (
-    <Panel
-      title="Asset Report"
-      icon={Landmark}
-      aside={<span className={cn('rounded-full px-2 py-0.5 text-[11px] font-semibold', available ? 'bg-brand-50 text-brand-700' : 'bg-amber-50 text-amber-700')}>{available ? 'Plaid Sandbox' : 'Simulated'}</span>}
-    >
-      <p className="mb-4 text-sm leading-relaxed text-ink-muted">
-        The standard lender artifact for verifying balances and transaction history. Generated from the bank connection, so the borrower never uploads statements.
-      </p>
-
-      {available && !report && (
-        <div className="space-y-3">
-          <button type="button" onClick={generate} disabled={busy} className="inline-flex h-11 items-center gap-2 rounded-xl bg-ink px-5 text-sm font-semibold text-white disabled:opacity-60">
-            {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-            {busy ? status || 'Working…' : 'Generate Asset Report'}
-          </button>
-          <p className="text-xs text-ink-muted">
-            Uses Plaid’s Sandbox test bank (First Platypus Bank), so accounts and owners are Plaid’s test data, not {scenario.business.dba}. Generation usually takes 10–30 seconds.
-          </p>
-        </div>
-      )}
-
-      {report && (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted">
-            <span>Generated {formatDate(report.created)}</span>
-            <span>{report.daysRequested} days requested</span>
-          </div>
-          {report.institutions.map((inst) => (
-            <div key={inst.name} className="overflow-hidden rounded-xl border border-slate-200">
-              <p className="border-b border-slate-100 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-ink">{inst.name}</p>
-              <ul className="divide-y divide-slate-100">
-                {inst.accounts.map((a) => (
-                  <li key={`${a.name}-${a.mask}`} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm">
-                    <span className="min-w-0">
-                      <span className="block truncate font-medium text-ink">{a.name} •••• {a.mask}</span>
-                      <span className="block text-xs text-ink-muted">{a.daysAvailable} days of history · {a.transactions} transactions{a.owners.length ? ` · ${a.owners.join(', ')}` : ''}</span>
-                    </span>
-                    <span className="shrink-0 font-semibold tabular text-ink">{a.balance == null ? '—' : money(a.balance)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <button type="button" onClick={openPdf} className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-ink hover:bg-slate-50">
-            <FileDown className="h-4 w-4" /> Open Plaid PDF
-          </button>
-        </div>
-      )}
-
-      {available === false && (
-        <div className="space-y-3">
-          <div className="overflow-hidden rounded-xl border border-slate-200">
-            <p className="border-b border-slate-100 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-ink">{state.bank?.institution || scenario.banking.institution.name}</p>
-            <ul className="divide-y divide-slate-100">
-              {scenario.banking.accounts.map((a) => (
-                <li key={a.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm">
-                  <span>
-                    <span className="block font-medium text-ink">{a.name} •••• {a.mask}</span>
-                    <span className="block text-xs text-ink-muted">{analysis.monthsOfData} months of history · {analysis.transactionCount.toLocaleString()} transactions · {scenario.business.legalName}</span>
-                  </span>
-                  <span className="shrink-0 font-semibold tabular text-ink">{money(a.balance)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="text-xs text-ink-muted">Simulated here. On the Netlify deployment with Plaid keys, this generates a real Sandbox Asset Report and PDF.</p>
-        </div>
-      )}
-
-      {error && <p className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-800">{error}</p>}
-    </Panel>
   )
 }

@@ -53,13 +53,16 @@ export async function connectWithPlaid() {
 // ── Asset Report (lender view) ────────────────────────────────────────────────
 
 /** Creates a Sandbox Asset Report and polls until Plaid finishes building it. */
-export async function generateAssetReport({ onStatus } = {}) {
-  onStatus?.('Creating a Sandbox Item')
+export async function generateAssetReport({ onStep } = {}) {
+  onStep?.(0)
   const { asset_report_token } = await post('asset-report-create')
-  onStatus?.('Plaid is generating the report')
+  onStep?.(1)
   for (let i = 0; i < 20; i += 1) {
     const data = await post('asset-report-get', { asset_report_token })
-    if (data.ready) return { token: asset_report_token, ...data }
+    if (data.ready) {
+      onStep?.(2)
+      return { token: asset_report_token, ...data }
+    }
     await new Promise((r) => setTimeout(r, 2500))
   }
   throw new Error('Plaid is still generating the report. Try again in a minute.')

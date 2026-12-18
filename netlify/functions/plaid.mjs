@@ -126,15 +126,28 @@ export default async (req) => {
           daysRequested: report.days_requested,
           institutions: items.map((it) => ({
             name: it.institution_name,
-            accounts: (it.accounts || []).map((a) => ({
-              name: a.name,
-              mask: a.mask,
-              subtype: a.subtype,
-              balance: a.balances?.current ?? null,
-              daysAvailable: a.days_available,
-              transactions: (a.transactions || []).length,
-              owners: (a.owners || []).flatMap((o) => o.names || []).slice(0, 2),
-            })),
+            accounts: (it.accounts || []).map((a) => {
+              const txns = a.transactions || []
+              // Plaid amounts: positive = money out, negative = money in.
+              const inflows = txns.filter((t) => t.amount < 0).reduce((sum, t) => sum - t.amount, 0)
+              const outflows = txns.filter((t) => t.amount > 0).reduce((sum, t) => sum + t.amount, 0)
+              const history = [...(a.historical_balances || [])]
+                .sort((x, y) => (x.date < y.date ? -1 : 1))
+                .filter((_, i, arr) => i % 3 === 0 || i === arr.length - 1) // ~30 points for a sparkline
+                .map((h) => ({ date: h.date, balance: h.current }))
+              return {
+                name: a.name,
+                mask: a.mask,
+                subtype: a.subtype,
+                balance: a.balances?.current ?? null,
+                daysAvailable: a.days_available,
+                transactions: txns.length,
+                inflows: Math.round(inflows),
+                outflows: Math.round(outflows),
+                history,
+                owners: (a.owners || []).flatMap((o) => o.names || []).slice(0, 2),
+              }
+            }),
           })),
         })
       } catch (err) {

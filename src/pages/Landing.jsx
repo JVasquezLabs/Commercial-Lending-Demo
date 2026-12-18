@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Search, CheckCheck, MessageCircleQuestion, Fingerprint, Building2, Landmark, ScanText, Gauge, Scale, FlaskConical } from 'lucide-react'
+import { ArrowRight, BriefcaseBusiness, Search, CheckCheck, MessageCircleQuestion, Fingerprint, Building2, Landmark, ScanText, Gauge, Scale, FlaskConical } from 'lucide-react'
 import Logo from '@/components/app/Logo'
 import SourceBadge from '@/components/app/SourceBadge'
 import { DemoBanner } from '@/components/app/AppShell'
@@ -66,6 +66,9 @@ export default function Landing() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Logo />
           <div className="flex items-center gap-2">
+            <Link to="/lender" className="hidden h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-ink transition hover:bg-slate-50 sm:inline-flex">
+              <BriefcaseBusiness className="h-4 w-4" /> Lender view
+            </Link>
             {inProgress && <ResetDemo />}
             <Link to={startHref} className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink px-4 text-sm font-semibold text-white transition hover:bg-[#13304d]">
               {inProgress ? 'Resume' : 'Start the demo'} <ArrowRight className="h-4 w-4" />
@@ -94,6 +97,9 @@ export default function Landing() {
                 Choose a scenario
               </a>
             </div>
+            <Link to="/lender" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
+              <BriefcaseBusiness className="h-4 w-4" /> Or see the lender’s side: the underwriter view with a Plaid Asset Report
+            </Link>
             <p className="flex items-center gap-2 text-sm text-ink-muted"><FlaskConical className="h-4 w-4 text-amber-500" />Synthetic data and simulated integrations. Nothing leaves your browser.</p>
           </motion.div>
           <motion.div {...fade} transition={{ ...fade.transition, delay: 0.15 }}>

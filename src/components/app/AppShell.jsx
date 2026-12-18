@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FileText, FlaskConical } from 'lucide-react'
+import { FileText, FlaskConical, BriefcaseBusiness } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet'
 import Logo from './Logo'
 import StepRail from './StepRail'
@@ -30,6 +30,10 @@ export default function AppShell({ children }) {
           <div className="flex h-14 items-center justify-between gap-4">
             <Link to="/" aria-label="Home"><Logo /></Link>
             <div className="flex items-center gap-2">
+            <Link to="/lender" title="Lender view" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-ink transition hover:bg-slate-50">
+              <BriefcaseBusiness className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Lender view</span>
+            </Link>
             <ResetDemo />
             <Sheet>
               <SheetTrigger asChild>

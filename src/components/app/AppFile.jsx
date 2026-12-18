@@ -80,7 +80,7 @@ export function useApplicationFile() {
   if (decision) {
     sections.push({
       title: 'Credit',
-      rows: [row('Credit score', String(scenario.credit.score), 'verified', 'Soft credit check (simulated)')],
+      rows: [row('Principal credit score', String(scenario.credit.score), 'verified', 'Experian soft pull (simulated)')],
     })
   }
 
