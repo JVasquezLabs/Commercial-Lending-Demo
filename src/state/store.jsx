@@ -10,17 +10,18 @@ import { identityFields, businessFields } from './fields'
 
 const STORAGE_KEY = 'cld-demo-state-v1'
 
-export function initialState(scenarioId = DEFAULT_SCENARIO, fast = false) {
+export function initialState(scenarioId = DEFAULT_SCENARIO, fast = false, bankMode = 'simulated') {
   return {
     scenarioId,
     screen: 'overview',
     fast,
+    bankMode, // 'simulated' | 'plaid'
     role: null,
     phoneVerified: false,
     identity: null, // { fields, confirmed }
     business: null, // { fields, confirmed }
     needs: null, // { amount, purpose, timeline, structure }
-    bank: null, // { institution, accountMask, accountName }
+    bank: null, // { institution, accountMask, accountName, live? }
     answers: {},
     docs: {}, // reqId -> { sampleId, status: 'accepted' | 'rejected', fromDevice }
     resolutions: {}, // discrepancyId -> option value
@@ -136,7 +137,7 @@ function completeScreen(state, id) {
 }
 
 function jumpTo(state, target) {
-  let next = { ...initialState(state.scenarioId, state.fast) }
+  let next = { ...initialState(state.scenarioId, state.fast, state.bankMode) }
   const targetIdx = screenIndex(target)
   for (let i = 0; i < targetIdx; i += 1) next = completeScreen(next, SCREENS[i].id)
   if (!applies(target, next)) {
@@ -167,7 +168,7 @@ function reducer(state, action) {
       }
     }
     case 'reset':
-      return initialState(action.scenarioId ?? state.scenarioId, state.fast)
+      return initialState(action.scenarioId ?? state.scenarioId, state.fast, state.bankMode)
     case 'jump':
       return jumpTo(state, action.screen)
     default:

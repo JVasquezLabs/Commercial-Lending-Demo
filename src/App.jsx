@@ -1,14 +1,18 @@
-import Logo from '@/components/app/Logo'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { StoreProvider } from '@/state/store'
+import Landing from '@/pages/Landing'
+import Apply from '@/pages/Apply'
 
-// Temporary placeholder while the borrower journey is being built.
 export default function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center px-6">
-      <div className="max-w-md space-y-4 text-center">
-        <Logo className="justify-center" />
-        <h1 className="text-2xl font-semibold text-ink">An AI-native small business lending demo</h1>
-        <p className="text-ink-muted">The interactive prototype is being built. All data in this demo is synthetic.</p>
-      </div>
-    </main>
+    <BrowserRouter>
+      <StoreProvider>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/apply" element={<Apply />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </StoreProvider>
+    </BrowserRouter>
   )
 }

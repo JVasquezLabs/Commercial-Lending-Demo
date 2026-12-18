@@ -89,7 +89,7 @@ export function underwrite({ scenario, analysis, needs, answers, resolutions, mo
     nsf === 0 ? 'No returned items.' : nsf <= RULES.maxReturnedItems90d ? 'Isolated occurrence.' : 'Frequent returned items signal cash-flow strain.'))
 
   const dtd = analysis.debtToDeposits
-  factors.push(factor('debt', 'Existing debt payments', analysis.existingDebtMonthly ? `${money(analysis.existingDebtMonthly)}/mo · ${pct(dtd)} of deposits` : 'None', `Under ${pct(RULES.maxDebtToDeposits)} of deposits`,
+  factors.push(factor('debt', 'Existing debt payments', analysis.existingDebtMonthly ? `${money(analysis.existingDebtMonthly)}/mo (${pct(dtd)})` : 'None', `Under ${pct(RULES.maxDebtToDeposits)} of deposits`,
     hasMca ? (dtd > RULES.maxDebtToDeposits ? 'fail' : 'caution') : status(dtd <= 0.1, dtd <= RULES.maxDebtToDeposits),
     hasMca ? 'An active cash advance takes a daily share of revenue; stacking adds risk.' : dtd === 0 ? 'No existing lender obligations.' : 'Existing loans are manageable relative to revenue.'))
 
@@ -111,7 +111,7 @@ export function underwrite({ scenario, analysis, needs, answers, resolutions, mo
   const share = revenue ? requested / revenue : 1
   factors.push(factor('size', 'Request vs. revenue', pct(share), `Up to ${pct(RULES.revenueCap.term)} of annual revenue`,
     share <= RULES.revenueCap.term ? 'pass' : 'caution',
-    share <= RULES.revenueCap.term ? 'Request is proportionate to revenue.' : 'Offer sized down to stay proportionate to revenue.'))
+    share <= RULES.revenueCap.term ? 'Request is proportionate to revenue.' : 'Request is large relative to revenue; offers are sized to stay proportionate.'))
 
   // ── Sizing ────────────────────────────────────────────────────────────────
   const paymentCap = cads / RULES.targetDscr - analysis.existingDebtMonthly
