@@ -35,8 +35,11 @@ async function post(action, body) {
   return data
 }
 
-/** Opens Plaid Link (Sandbox). Resolves with the connected accounts, or rejects if the user exits. */
-export async function connectWithPlaid() {
+/**
+ * Opens Plaid Link (Sandbox). After the borrower signs in, loads the scenario's
+ * business accounts from its Plaid test user. Rejects if the user exits Link.
+ */
+export async function connectWithPlaid({ scenarioId, onStep } = {}) {
   const [{ link_token }] = await Promise.all([post('link-token'), loadLinkScript()])
   const { publicToken, metadata } = await new Promise((resolve, reject) => {
     const handler = window.Plaid.create({
@@ -46,8 +49,17 @@ export async function connectWithPlaid() {
     })
     handler.open()
   })
-  const data = await post('exchange', { public_token: publicToken })
-  return { ...data, institutionName: metadata?.institution?.name || 'Plaid Sandbox bank' }
+  onStep?.('exchange')
+  const linked = await post('exchange', { public_token: publicToken })
+  const institutionName = metadata?.institution?.name || 'Plaid Sandbox bank'
+  onStep?.('scenario')
+  try {
+    const scenario = await post('scenario-accounts', { scenarioId })
+    return { ...scenario, institutionName }
+  } catch {
+    // Fall back to whatever Plaid Link connected (generic test accounts).
+    return { ...linked, institutionName }
+  }
 }
 
 // ── Asset Report (lender view) ────────────────────────────────────────────────

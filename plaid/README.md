@@ -2,34 +2,27 @@
 
 Optional. Only matters when **Live Plaid Sandbox** is on (Demo panel) or someone generates an **Asset Report** in the underwriter view. Everything else is simulated in the browser.
 
-Each scenario has a Plaid custom Sandbox user holding its synthetic business data: the business checking account (and savings, for Harborline), owner and business names, address, and six months of transactions that reconcile to the scenario's deposits and month-end balances.
+**No Plaid Dashboard setup is needed.** Each scenario's synthetic business is loaded into Plaid Sandbox on demand by the Netlify Function, using Plaid's custom-user override (`/sandbox/public_token/create` with `override_username: user_custom` and the config as `override_password`).
 
-| Scenario | Business | Link username | Config |
-|---|---|---|---|
-| 1. Straightforward approval | Harborline Coffee Roasters LLC | `cld_harborline` | `custom-users/healthy.json` |
-| 2. Needs clarification | Summit Ridge Landscaping Inc. | `cld_summitridge` | `custom-users/clarification.json` |
-| 3. Not eligible yet | Bloom & Ivy Boutique LLC | `cld_bloomivy` | `custom-users/ineligible.json` |
+| Scenario | Business | Config |
+|---|---|---|
+| 1. Straightforward approval | Harborline Coffee Roasters LLC | `custom-users/healthy.json` |
+| 2. Needs clarification | Summit Ridge Landscaping Inc. | `custom-users/clarification.json` |
+| 3. Not eligible yet | Bloom & Ivy Boutique LLC | `custom-users/ineligible.json` |
 
-## Asset Reports: nothing to set up
+Each config holds the business checking account (and savings, for Harborline), business and owner names, address, and six months of transactions that reconcile to the scenario's deposits and month-end balances.
 
-The Netlify Function creates the scenario's user on the fly via `/sandbox/public_token/create` (`override_username: user_custom`, config as the password), so Asset Reports show the scenario's business automatically.
+## Where it's used
 
-## Plaid Link: create the three users once
-
-Link needs a username a presenter can type, so these users live in your Plaid Dashboard:
-
-1. Plaid Dashboard → **Developers → Sandbox** → **Test users** (may be labeled *Custom users*).
-2. **Create** a user. Username: from the table above. Paste the matching JSON file as the configuration.
-3. Repeat for the other two.
-
-In the demo, open Plaid Link, choose a non-OAuth test bank (e.g. **First Platypus Bank**), and sign in with the scenario's username and any password. If a user isn't set up, `user_good` / `pass_good` still works, with Plaid's generic consumer test data; the app explains the difference on screen.
+- **Bank step (live mode):** the presenter signs in to real Plaid Link with Plaid's generic Sandbox login (`user_good` / `pass_good`, code `1234` if asked). The function then loads the scenario's test user and returns its accounts and account holders, which the banking summary shows. The screen explains this two-step flow.
+- **Asset Report (underwriter view):** generated from the scenario's test user, covering 180 days.
 
 ## Regenerating
 
-The configs are generated from `src/scenarios/*.js`. After changing a scenario:
+The configs come from `src/scenarios/*.js`. After changing a scenario:
 
 ```bash
 node scripts/build-plaid-users.mjs
 ```
 
-This rewrites `custom-users/*.json` and `netlify/functions/_plaid-users.mjs`. Re-paste changed JSON into the Dashboard users.
+This rewrites `custom-users/*.json` and `netlify/functions/_plaid-users.mjs`.

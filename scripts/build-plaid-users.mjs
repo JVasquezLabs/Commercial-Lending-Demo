@@ -3,8 +3,8 @@
 //   node scripts/build-plaid-users.mjs
 //
 // Writes:
-//   plaid/custom-users/<scenario>.json     — paste into Plaid Dashboard → Sandbox → Test users
-//   netlify/functions/_plaid-users.mjs     — used server-side for Asset Reports
+//   plaid/custom-users/<scenario>.json     — readable copy of each config
+//   netlify/functions/_plaid-users.mjs     — used server-side (bank step + Asset Reports)
 //
 // Transactions are synthetic and deterministic: each month's deposits are split
 // across the scenario's customer/card sources, and recurring payments (payroll,
@@ -139,7 +139,7 @@ const configs = {}
 for (const s of [healthy, clarification, ineligible]) {
   configs[s.id] = configFor(s)
   writeFileSync(join(root, 'plaid/custom-users', `${s.id}.json`), `${JSON.stringify(configs[s.id], null, 2)}\n`)
-  console.log(`${s.id}: ${configs[s.id].override_accounts[0].transactions.length} transactions → plaid/custom-users/${s.id}.json (Link username: ${s.plaidUsername})`)
+  console.log(`${s.id}: ${configs[s.id].override_accounts[0].transactions.length} transactions → plaid/custom-users/${s.id}.json`)
 }
 
 writeFileSync(

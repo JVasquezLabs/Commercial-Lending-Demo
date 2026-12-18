@@ -50,9 +50,6 @@ export default {
 
   credit: { score: 768, bureau: 'Synthetic bureau', utilization: 0.18, derogatories: 0, inquiries6mo: 1, businessScore: 80 },
 
-  // Plaid Sandbox custom test user (create once in the Plaid Dashboard; see plaid/README.md)
-  plaidUsername: 'cld_harborline',
-
   banking: {
     institution: { id: 'first-harbor', name: 'First Harbor Bank' },
     accounts: [

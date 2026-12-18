@@ -47,9 +47,6 @@ export default {
 
   credit: { score: 596, bureau: 'Synthetic bureau', utilization: 0.87, derogatories: 1, inquiries6mo: 6, businessScore: null },
 
-  // Plaid Sandbox custom test user (create once in the Plaid Dashboard; see plaid/README.md)
-  plaidUsername: 'cld_bloomivy',
-
   banking: {
     institution: { id: 'lone-star', name: 'Lone Star Community Bank' },
     accounts: [{ id: 'chk', name: 'Business Checking', mask: '2209', type: 'checking', balance: 1184 }],

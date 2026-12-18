@@ -28,14 +28,14 @@ export function Bank() {
     setPlaidError('')
     setPlaidBusy(true)
     try {
-      const res = await connectWithPlaid()
+      const res = await connectWithPlaid({ scenarioId: scenario.id })
       const acct = res.accounts.find((a) => a.subtype === 'checking') || res.accounts[0]
       patch({
         bank: {
           institution: res.institutionName,
           accountMask: acct?.mask || '0000',
           accountName: acct?.name || 'Checking',
-          live: { accounts: res.accounts, transactions: res.transactions, transactionCount: res.transactionCount },
+          live: { accounts: res.accounts, owners: res.owners || [], scenarioLoaded: !!res.scenarioLoaded },
         },
       })
       setRetrieving(true)
@@ -89,7 +89,7 @@ export function Bank() {
       </Card>
       {live ? (
         <DemoHint>
-          Live mode: real Plaid Link opens in <span className="font-semibold">Sandbox</span>. Pick any non-OAuth bank (e.g. First Platypus Bank) and sign in with username <span className="font-mono font-semibold">{scenario.plaidUsername}</span> and any password. That test user holds {scenario.business.dba}’s accounts. Not set up yet? <span className="font-mono font-semibold">user_good</span> / <span className="font-mono font-semibold">pass_good</span> works with Plaid’s generic test data.
+          Live mode: real Plaid Link opens in <span className="font-semibold">Sandbox</span>. Pick a non-OAuth test bank (e.g. First Platypus Bank) and sign in with <span className="font-mono font-semibold">user_good</span> / <span className="font-mono font-semibold">pass_good</span>. If Plaid asks for a code, use <span className="font-mono font-semibold">1234</span>. We then load {scenario.business.dba}’s business accounts from its Plaid test user.
         </DemoHint>
       ) : (
         <DemoHint>This opens a simulated Plaid-style connection. You’ll pick a fictional bank and use demo credentials shown on screen.</DemoHint>
@@ -381,8 +381,7 @@ export function BankSummary() {
 }
 
 function LivePlaidCard({ live, institution, scenario }) {
-  // Did the borrower sign in as this scenario's custom test user, or Plaid's generic one?
-  const custom = live.accounts.some((a) => scenario.banking.accounts.some((x) => x.mask === a.mask))
+  const custom = live.scenarioLoaded
   return (
     <Card className="space-y-4 border-brand-200">
       <div className="flex items-start justify-between gap-3">
@@ -403,19 +402,20 @@ function LivePlaidCard({ live, institution, scenario }) {
           </li>
         ))}
       </ul>
+      {live.owners?.length > 0 && (
+        <p className="text-xs text-ink-muted"><span className="font-semibold text-ink-soft">Account holders (from Plaid):</span> {live.owners.join(' · ')}</p>
+      )}
       <div className="flex gap-3 rounded-xl bg-slate-50 p-3.5 text-[13px] leading-relaxed text-ink-soft">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
         {custom ? (
           <p>
-            <span className="font-semibold text-ink">Plaid test user loaded with {scenario.business.dba}’s data. </span>
-            The accounts, owners and transactions above came back from Plaid Sandbox. They’re the same synthetic data the cash-flow analysis below is built on.
-            {live.transactionCount ? ` Plaid returned ${live.transactionCount} transactions.` : ''}
+            <span className="font-semibold text-ink">How this works: </span>
+            You signed in through real Plaid Link with Plaid’s generic Sandbox login. We then loaded {scenario.business.dba}’s accounts and owners from a Plaid test user built from this scenario’s synthetic data, so what you see came back from Plaid’s API. The cash-flow analysis below uses the same synthetic history.
           </p>
         ) : (
           <p>
             <span className="font-semibold text-ink">Why these look like personal accounts: </span>
-            This used Plaid’s generic Sandbox user, which only has consumer-style test accounts. Sign in as <span className="font-mono">{scenario.plaidUsername}</span> to see {scenario.business.dba}’s business accounts. The analysis below uses this scenario’s synthetic business history either way.
-            {live.transactionCount ? ` Plaid returned ${live.transactionCount} test transactions.` : ''}
+            We couldn’t load {scenario.business.dba}’s Plaid test user, so these are the generic consumer-style accounts from your Plaid Link login. The analysis below still uses this scenario’s synthetic business history.
           </p>
         )}
       </div>

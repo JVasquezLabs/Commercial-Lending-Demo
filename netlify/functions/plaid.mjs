@@ -40,7 +40,13 @@ async function plaid(path, body) {
   return data
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const mapAccount = (a) => ({
+  name: a.name,
+  mask: a.mask,
+  type: a.type,
+  subtype: a.subtype,
+  balance: a.balances?.current ?? null,
+})
 
 // Only this site's own pages may call the write actions. Netlify sets URL,
 // DEPLOY_URL and DEPLOY_PRIME_URL; *.netlify.app covers the default subdomain
@@ -84,39 +90,38 @@ export default async (req) => {
       return json(200, { link_token: data.link_token })
     }
 
+    // Step 1 after Plaid Link: exchange the borrower's Link token. Returns the
+    // accounts Link connected (Plaid's generic test user) as a fallback.
     if (action === 'exchange') {
       const { public_token } = await req.json()
       if (!public_token || typeof public_token !== 'string') return json(400, { error: 'Missing public_token.' })
 
       const { access_token } = await plaid('/item/public_token/exchange', { public_token })
       const accountsRes = await plaid('/accounts/get', { access_token })
-
-      // Sandbox transactions can take a few seconds to become available.
-      let added = []
-      for (let i = 0; i < 4 && added.length === 0; i += 1) {
-        const sync = await plaid('/transactions/sync', { access_token, count: 100 })
-        added = sync.added || []
-        if (added.length === 0) await sleep(1500)
-      }
-
       // The access token stays server-side and is discarded; nothing is stored.
       await plaid('/item/remove', { access_token }).catch(() => {})
 
-      return json(200, {
-        institution: accountsRes.item?.institution_id || null,
-        accounts: accountsRes.accounts.map((a) => ({
-          name: a.name,
-          mask: a.mask,
-          type: a.type,
-          subtype: a.subtype,
-          balance: a.balances?.current ?? null,
-        })),
-        transactions: added
-          .sort((a, b) => (a.date < b.date ? 1 : -1))
-          .slice(0, 8)
-          .map((t) => ({ date: t.date, desc: t.name, amount: -t.amount, category: t.personal_finance_category?.primary || null })),
-        transactionCount: added.length,
+      return json(200, { accounts: accountsRes.accounts.map(mapAccount), owners: [], scenarioLoaded: false })
+    }
+
+    // Step 2: load the scenario's synthetic business as a Plaid custom Sandbox
+    // user (no Dashboard setup needed) and return its accounts and owners.
+    if (action === 'scenario-accounts') {
+      const { scenarioId } = await req.json().catch(() => ({}))
+      const config = PLAID_USERS[scenarioId]
+      if (!config) return json(400, { error: 'Unknown scenario.' })
+
+      const { public_token } = await plaid('/sandbox/public_token/create', {
+        institution_id: 'ins_109508',
+        initial_products: ['identity'],
+        options: { override_username: 'user_custom', override_password: JSON.stringify(config) },
       })
+      const { access_token } = await plaid('/item/public_token/exchange', { public_token })
+      const identity = await plaid('/identity/get', { access_token })
+      await plaid('/item/remove', { access_token }).catch(() => {})
+
+      const owners = [...new Set(identity.accounts.flatMap((a) => (a.owners || []).flatMap((o) => o.names || [])))]
+      return json(200, { accounts: identity.accounts.map(mapAccount), owners, scenarioLoaded: true })
     }
 
     // ── Asset Report (lender view) ───────────────────────────────────────────
