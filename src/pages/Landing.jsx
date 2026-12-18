@@ -185,6 +185,9 @@ export default function Landing() {
               <h2 className="text-3xl font-semibold tracking-tight">Less re-keying, fewer follow-ups, faster and defensible decisions.</h2>
               <p className="text-slate-300">The same orchestration that shortens the borrower’s application removes manual work from operations and underwriting.</p>
             </div>
+            <Link to="/lender" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-6 font-semibold text-ink transition hover:bg-slate-100">
+              <BriefcaseBusiness className="h-4 w-4" /> Explore underwriter experience
+            </Link>
           </motion.div>
 
           <div className="mt-10 grid gap-3 sm:grid-cols-3">
@@ -269,12 +272,15 @@ export default function Landing() {
       <section className="px-4 pb-16 sm:px-6">
         <motion.div {...fade} className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl bg-ink p-8 text-white sm:p-12 lg:flex-row lg:items-center">
           <div className="space-y-2">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">See it from the borrower’s side.</h2>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">See both sides of the same application.</h2>
             <p className="text-slate-300">Works on a phone. Use the Demo panel to switch scenarios or jump to any step.</p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link to={startHref} className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 font-semibold text-ink transition hover:bg-slate-100">
               {startLabel} <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/lender" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/30 px-6 font-semibold text-white transition hover:bg-white/10">
+              <BriefcaseBusiness className="h-4 w-4" /> Explore underwriter experience
             </Link>
           </div>
         </motion.div>

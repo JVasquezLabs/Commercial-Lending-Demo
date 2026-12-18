@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BadgeCheck, Smartphone, MessageSquareText, Timer, ShieldCheck, BellOff, Lock } from 'lucide-react'
+import { BadgeCheck, Smartphone, MessageSquareText, Timer } from 'lucide-react'
 import { Screen, ScreenHeader, Actions, PrimaryButton, Card } from '@/components/app/Screen'
 import DemoHint from '@/components/app/DemoHint'
 import Processing from '@/components/app/Processing'
@@ -70,17 +70,9 @@ export function Phone() {
             </label>
             <DemoHint>A fictional 555 number is prefilled. Any 10 digits work. No text is actually sent.</DemoHint>
           </Card>
-          <ul className="grid gap-2.5 sm:grid-cols-3">
-            {[
-              { icon: ShieldCheck, text: 'Used only to verify it’s you' },
-              { icon: BellOff, text: 'No calls or texts without your OK' },
-              { icon: Lock, text: 'We never sell your data' },
-            ].map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-2.5 rounded-xl bg-white px-3.5 py-3 text-[13px] font-medium text-ink-soft ring-1 ring-slate-200">
-                <Icon className="h-4 w-4 shrink-0 text-verified" />{text}
-              </li>
-            ))}
-          </ul>
+          <p className="text-[13px] leading-relaxed text-ink-muted">
+            We use your number only to verify it’s you. We won’t call or text you without your OK, and we never sell your data.
+          </p>
           <Actions note="We’ll send one verification text. Msg & data rates may apply.">
             <PrimaryButton disabled={digits.length !== 10} loading={busy} onClick={send}>Text me a code</PrimaryButton>
           </Actions>
