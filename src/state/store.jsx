@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from 'react'
-import { getScenario, DEFAULT_SCENARIO } from '@/scenarios'
+import { getScenario, DEFAULT_SCENARIO, isVisibleScenario } from '@/scenarios'
 import { analyzeBanking } from '@/engine/banking'
 import { getQuestions } from '@/engine/questions'
 import { getRequirements } from '@/engine/requirements'
@@ -192,7 +192,11 @@ function reducer(state, action) {
 function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY) ?? sessionStorage.getItem(STORAGE_KEY)
-    if (raw) return { ...initialState(), ...JSON.parse(raw) }
+    if (raw) {
+      const saved = { ...initialState(), ...JSON.parse(raw) }
+      // A saved demo for a scenario that's currently hidden starts fresh.
+      return isVisibleScenario(saved.scenarioId) ? saved : initialState()
+    }
   } catch {
     /* ignore */
   }

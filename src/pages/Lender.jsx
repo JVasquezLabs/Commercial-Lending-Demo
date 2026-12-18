@@ -611,7 +611,7 @@ function UnderwritingSection({ state, decision, questions, onDecide }) {
 }
 
 // ── Documents ─────────────────────────────────────────────────────────────────
-function DocumentsSection({ state, scenario, requirements }) {
+function DocumentsSection({ state, scenario, requirements, patch }) {
   if (!requirements || !state.bank) {
     return <Section id="documents" title="Documents" icon={FileText} empty="Requirements are set after the bank connection (step 4)." />
   }
@@ -698,13 +698,21 @@ function DocumentsSection({ state, scenario, requirements }) {
             </div>
           </div>
           {ar?.status === 'ready' && ar.source === 'plaid' ? (
-            <AssetReportPdfButton report={ar} />
+            <span className="flex items-center gap-3">
+              <button type="button" onClick={() => patch({ assetReport: null })} className="text-xs font-semibold text-ink-muted hover:text-ink">Regenerate</button>
+              <AssetReportPdfButton report={ar} />
+            </span>
           ) : ar?.status === 'ready' ? (
             <span className="text-xs text-ink-muted">PDF available on the Netlify deployment (Plaid Sandbox)</span>
-          ) : ar?.status === 'error' ? (
-            <span className="text-xs font-medium text-rose-700">Generation failed. See the Assets tab.</span>
-          ) : (
+          ) : ar?.status === 'generating' ? (
             <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted"><Loader2 className="h-3.5 w-3.5 animate-spin" />Generating…</span>
+          ) : (
+            <span className="flex flex-col items-start gap-1 sm:items-end">
+              <button type="button" onClick={() => patch({ assetReport: null })} className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink px-4 text-sm font-semibold text-white transition hover:bg-[#13304d]">
+                <FileText className="h-4 w-4" /> Generate Asset Report
+              </button>
+              {ar?.status === 'error' && <span className="text-xs text-rose-700">Last attempt failed: {ar.error}</span>}
+            </span>
           )}
         </div>
       </div>

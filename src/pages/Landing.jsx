@@ -4,7 +4,7 @@ import { ArrowRight, BriefcaseBusiness, Search, Timer, FileX2, Keyboard, ScrollT
 import Logo from '@/components/app/Logo'
 import SourceBadge from '@/components/app/SourceBadge'
 import { DemoBanner } from '@/components/app/AppShell'
-import { SCENARIO_LIST } from '@/scenarios'
+import { VISIBLE_SCENARIOS } from '@/scenarios'
 import { STEPS } from '@/state/flow'
 import { money, tenureLabel, monthsBetween } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -94,7 +94,7 @@ export default function Landing() {
                 {startLabel} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <a href="#scenarios" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-ink">Or choose one of three borrower scenarios <ArrowRight className="h-3.5 w-3.5" /></a>
+            {VISIBLE_SCENARIOS.length > 1 && <a href="#scenarios" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-ink">Or choose one of three borrower scenarios <ArrowRight className="h-3.5 w-3.5" /></a>}
             <p className="flex items-start gap-2 text-sm text-ink-muted"><FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" /><span>Synthetic data and simulated integrations that run entirely in your browser. <span className="font-medium text-ink-soft">One exception:</span> the optional live Plaid Sandbox connection.</span></p>
           </motion.div>
           <motion.div {...fade} transition={{ ...fade.transition, delay: 0.15 }}>
@@ -147,17 +147,27 @@ export default function Landing() {
       <section id="scenarios" className="scroll-mt-20 border-t border-slate-100 bg-[#FAFBFE]">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <motion.div {...fade} className="max-w-2xl space-y-3">
-            <p className="eyebrow">Demo scenarios</p>
-            <h2 className="text-3xl font-semibold tracking-tight text-ink">Three borrowers, three different journeys.</h2>
-            <p className="text-ink-muted">Same application, different data. Watch the questions, documents and decision change. Switch anytime from the Demo panel.</p>
+            {VISIBLE_SCENARIOS.length > 1 ? (
+              <>
+                <p className="eyebrow">Demo scenarios</p>
+                <h2 className="text-3xl font-semibold tracking-tight text-ink">Three borrowers, three different journeys.</h2>
+                <p className="text-ink-muted">Same application, different data. Watch the questions, documents and decision change. Switch anytime from the Demo panel.</p>
+              </>
+            ) : (
+              <>
+                <p className="eyebrow">The demo borrower</p>
+                <h2 className="text-3xl font-semibold tracking-tight text-ink">Meet {VISIBLE_SCENARIOS[0].applicant.firstName}.</h2>
+                <p className="text-ink-muted">Walk through the application as {VISIBLE_SCENARIOS[0].applicant.firstName}, then see the same file from the underwriter’s side.</p>
+              </>
+            )}
           </motion.div>
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {SCENARIO_LIST.map((s, i) => {
+          <div className={cn('mt-10 grid gap-5', VISIBLE_SCENARIOS.length > 1 ? 'lg:grid-cols-3' : 'max-w-md')}>
+            {VISIBLE_SCENARIOS.map((s, i) => {
               const a = ACCENT[s.accent]
               return (
                 <motion.div key={s.id} {...fade} transition={{ ...fade.transition, delay: i * 0.08 }} className="card-surface flex flex-col p-6">
                   <span className={cn('inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold', a.bg, a.text)}>
-                    <span className={cn('h-1.5 w-1.5 rounded-full', a.dot)} />{s.order}. {s.label}
+                    <span className={cn('h-1.5 w-1.5 rounded-full', a.dot)} />{VISIBLE_SCENARIOS.length > 1 ? `${s.order}. ` : ''}{s.label}
                   </span>
                   <h3 className="mt-4 text-lg font-semibold text-ink">{s.business.dba}</h3>
                   <p className="text-sm text-ink-muted">{s.applicant.firstName} {s.applicant.lastName} · {s.business.industry} · {tenureLabel(monthsBetween(s.business.established))}</p>
@@ -193,7 +203,7 @@ export default function Landing() {
           <div className="mt-10 grid gap-3 sm:grid-cols-3">
             {[
               ['~75%', 'of application fields arrive verified or extracted, with their source attached'],
-              ['0–2', 'documents requested per application across the three scenarios'],
+              ['0–2', 'documents requested per application in the demo scenarios'],
               ['0', 'bank statements spread by hand. Cash flow comes from the bank connection.'],
             ].map(([n, label]) => (
               <motion.div key={label} {...fade} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
@@ -223,7 +233,7 @@ export default function Landing() {
             ))}
           </div>
           <p className="mt-4 text-xs leading-relaxed text-slate-500">
-            Directional estimates for illustration, based on common manual workflows and the three demo scenarios. Not measured results; validate against your own operating baseline.
+            Directional estimates for illustration, based on common manual workflows and the demo scenarios. Not measured results; validate against your own operating baseline.
           </p>
         </div>
       </section>

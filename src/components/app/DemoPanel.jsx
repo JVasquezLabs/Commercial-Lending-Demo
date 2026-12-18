@@ -5,7 +5,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '
 import { Switch } from '@/components/ui/switch'
 import { useStore } from '@/state/store'
 import { STEPS, firstScreenOfStep } from '@/state/flow'
-import { SCENARIO_LIST } from '@/scenarios'
+import { VISIBLE_SCENARIOS } from '@/scenarios'
 import { checkPlaidAvailable } from '@/services/plaid'
 import { SourceLegend } from './SourceBadge'
 import ResetDemo from './ResetDemo'
@@ -55,7 +55,7 @@ export default function DemoPanel() {
           <div className="mt-6 space-y-7">
             <section className="space-y-3">
               <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">Scenario</h3>
-              {SCENARIO_LIST.map((s) => {
+              {VISIBLE_SCENARIOS.map((s) => {
                 const selected = s.id === state.scenarioId
                 return (
                   <button

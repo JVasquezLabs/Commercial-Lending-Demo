@@ -3,7 +3,7 @@ import { AnimatePresence } from 'framer-motion'
 import { useSearchParams } from 'react-router-dom'
 import AppShell from '@/components/app/AppShell'
 import { useStore } from '@/state/store'
-import { SCENARIOS } from '@/scenarios'
+import { SCENARIOS, isVisibleScenario } from '@/scenarios'
 import Overview from '@/screens/Overview'
 import { Phone, Identity } from '@/screens/Identity'
 import { BusinessSearch, BusinessConfirm, Needs } from '@/screens/Business'
@@ -35,7 +35,7 @@ export default function Apply() {
   // /apply?scenario=clarification starts that scenario fresh (used by the landing page).
   useEffect(() => {
     const s = params.get('scenario')
-    if (s && SCENARIOS[s]) {
+    if (s && SCENARIOS[s] && isVisibleScenario(s)) {
       reset(s)
       setParams({}, { replace: true })
     }
