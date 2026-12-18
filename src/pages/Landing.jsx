@@ -36,7 +36,7 @@ function HeroFile() {
           <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-300">
             <Eye className="h-3.5 w-3.5" /> Lender side · underwriter’s view
           </p>
-          <p className="mt-1 text-[15px] font-semibold">What underwriting sees while Maya applies</p>
+          <p className="mt-1 text-[15px] font-semibold">What underwriting sees while a borrower applies</p>
           <p className="mt-2 flex items-center gap-2 text-[11px] font-medium text-slate-300">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
