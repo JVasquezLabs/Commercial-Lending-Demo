@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 // ── Business search ───────────────────────────────────────────────────────────
 export function BusinessSearch() {
   const { scenario, firstName, patch, next } = useStore()
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(scenario.business.legalName)
   const [stage, setStage] = useState('search') // search | loading | results
   const [picked, setPicked] = useState(null)
   const b = scenario.business
@@ -107,8 +107,8 @@ export function BusinessSearch() {
             />
           </span>
         </label>
-        <DemoHint action="Use demo business" onAction={() => setQuery(b.dba)}>
-          Type anything. Results come from the selected scenario. Try “{b.dba}”.
+        <DemoHint>
+          Prefilled with this scenario’s business. You can type anything; results come from the selected scenario.
         </DemoHint>
       </Card>
       <Actions>
