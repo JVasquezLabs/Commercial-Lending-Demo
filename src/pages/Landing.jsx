@@ -8,6 +8,8 @@ import { SCENARIO_LIST } from '@/scenarios'
 import { STEPS } from '@/state/flow'
 import { money, tenureLabel, monthsBetween } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { useStore } from '@/state/store'
+import ResetDemo from '@/components/app/ResetDemo'
 
 const ACCENT = {
   emerald: { dot: 'bg-emerald-500', text: 'text-emerald-700', bg: 'bg-emerald-50' },
@@ -53,15 +55,22 @@ function HeroFile() {
 }
 
 export default function Landing() {
+  const { state, scenario } = useStore()
+  const inProgress = state.screen !== 'overview' || !!state.identity
+  const startHref = inProgress ? '/apply' : '/apply?scenario=healthy'
+  const startLabel = inProgress ? `Resume ${scenario.applicant.firstName}’s demo` : 'Start the demo'
   return (
     <div className="min-h-screen bg-white">
       <DemoBanner />
       <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Logo />
-          <Link to="/apply" className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink px-4 text-sm font-semibold text-white transition hover:bg-[#13304d]">
-            Start the demo <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex items-center gap-2">
+            {inProgress && <ResetDemo />}
+            <Link to={startHref} className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink px-4 text-sm font-semibold text-white transition hover:bg-[#13304d]">
+              {inProgress ? 'Resume' : 'Start the demo'} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -78,8 +87,8 @@ export default function Landing() {
               Most loan applications ask owners to retype what already exists elsewhere. This one retrieves it, asks the borrower to confirm, and only asks for what’s genuinely missing. Then it explains every decision.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link to="/apply?scenario=healthy" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-ink px-6 font-semibold text-white transition hover:bg-[#13304d]">
-                Start the demo <ArrowRight className="h-4 w-4" />
+              <Link to={startHref} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-ink px-6 font-semibold text-white transition hover:bg-[#13304d]">
+                {startLabel} <ArrowRight className="h-4 w-4" />
               </Link>
               <a href="#scenarios" className="inline-flex h-12 items-center justify-center rounded-xl border border-slate-200 px-6 font-semibold text-ink transition hover:bg-slate-50">
                 Choose a scenario
@@ -201,8 +210,8 @@ export default function Landing() {
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">See it from the borrower’s side.</h2>
             <p className="text-slate-300">Works on a phone. Use the Demo panel to switch scenarios or jump to any step.</p>
           </div>
-          <Link to="/apply?scenario=healthy" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-6 font-semibold text-ink transition hover:bg-slate-100">
-            Start the demo <ArrowRight className="h-4 w-4" />
+          <Link to={startHref} className="inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-6 font-semibold text-ink transition hover:bg-slate-100">
+            {startLabel} <ArrowRight className="h-4 w-4" />
           </Link>
         </motion.div>
       </section>

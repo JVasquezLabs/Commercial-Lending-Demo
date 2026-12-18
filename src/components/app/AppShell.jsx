@@ -5,6 +5,7 @@ import Logo from './Logo'
 import StepRail from './StepRail'
 import AppFile, { useApplicationFile } from './AppFile'
 import DemoPanel from './DemoPanel'
+import ResetDemo from './ResetDemo'
 import { useStore } from '@/state/store'
 
 export function DemoBanner() {
@@ -28,6 +29,8 @@ export default function AppShell({ children }) {
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div className="flex h-14 items-center justify-between gap-4">
             <Link to="/" aria-label="Home"><Logo /></Link>
+            <div className="flex items-center gap-2">
+            <ResetDemo />
             <Sheet>
               <SheetTrigger asChild>
                 <button type="button" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-ink lg:hidden">
@@ -43,6 +46,7 @@ export default function AppShell({ children }) {
                 <AppFile />
               </SheetContent>
             </Sheet>
+            </div>
           </div>
           {showRail && <div className="pb-3"><StepRail /></div>}
         </div>

@@ -5,6 +5,7 @@ import Logo from '@/components/app/Logo'
 import { DemoBanner } from '@/components/app/AppShell'
 import AppFile from '@/components/app/AppFile'
 import DemoPanel from '@/components/app/DemoPanel'
+import ResetDemo from '@/components/app/ResetDemo'
 import SourceBadge from '@/components/app/SourceBadge'
 import { useStore } from '@/state/store'
 import { ANSWER_LABELS } from '@/engine/questions'
@@ -51,9 +52,12 @@ export default function Lender() {
             <Logo compact />
             <span className="text-sm font-semibold text-ink">Underwriter view</span>
           </div>
-          <Link to="/apply" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600">
-            <ArrowLeft className="h-4 w-4" /> Borrower view
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link to="/apply" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600">
+              <ArrowLeft className="h-4 w-4" /> Borrower view
+            </Link>
+            <ResetDemo />
+          </div>
         </div>
       </header>
 

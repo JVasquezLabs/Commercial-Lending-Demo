@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { SlidersHorizontal, RotateCcw, Zap, Landmark, ChevronRight } from 'lucide-react'
+import { SlidersHorizontal, Zap, Landmark, ChevronRight } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
 import { useStore } from '@/state/store'
@@ -8,6 +8,7 @@ import { STEPS, firstScreenOfStep } from '@/state/flow'
 import { SCENARIO_LIST } from '@/scenarios'
 import { checkPlaidAvailable } from '@/services/plaid'
 import { SourceLegend } from './SourceBadge'
+import ResetDemo from './ResetDemo'
 import { cn } from '@/lib/utils'
 
 const ACCENT = { emerald: 'bg-emerald-500', amber: 'bg-amber-500', rose: 'bg-rose-500' }
@@ -129,13 +130,10 @@ export default function DemoPanel() {
               <SourceLegend />
             </section>
 
-            <button
-              type="button"
-              onClick={() => { reset(); setOpen(false) }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-3 text-sm font-semibold text-ink hover:bg-slate-50"
-            >
-              <RotateCcw className="h-4 w-4" /> Reset application
-            </button>
+            <div className="space-y-2">
+              <ResetDemo variant="block" className="w-full" onDone={() => setOpen(false)} />
+              <p className="text-center text-xs text-ink-muted">Clears all saved progress, scenario and settings. Until then, the demo picks up where it left off, even after closing the browser.</p>
+            </div>
           </div>
         </SheetContent>
       </Sheet>

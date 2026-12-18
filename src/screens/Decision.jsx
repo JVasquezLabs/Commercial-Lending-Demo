@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { CheckCircle2, AlertTriangle, XCircle, ShieldCheck, ChevronDown, Star, ArrowUpRight, PenLine, Landmark, CalendarClock, PartyPopper, RotateCcw, ClipboardList } from 'lucide-react'
-import { Screen, ScreenHeader, Actions, PrimaryButton, SecondaryButton, Card } from '@/components/app/Screen'
+import { CheckCircle2, AlertTriangle, XCircle, ShieldCheck, ChevronDown, Star, ArrowUpRight, PenLine, Landmark, CalendarClock, PartyPopper, ClipboardList } from 'lucide-react'
+import { Screen, ScreenHeader, Actions, PrimaryButton, Card } from '@/components/app/Screen'
 import DemoHint from '@/components/app/DemoHint'
 import Processing from '@/components/app/Processing'
 import { Slider } from '@/components/ui/slider'
@@ -10,6 +10,7 @@ import { useStore } from '@/state/store'
 import { offerTerms } from '@/engine/underwriting'
 import { useApplicationFile, FileSummary } from '@/components/app/AppFile'
 import { money, pct, formatDate, addBusinessDays, DEMO_TODAY } from '@/lib/format'
+import ResetDemo from '@/components/app/ResetDemo'
 import { cn } from '@/lib/utils'
 
 // ── Review + consent → simulated underwriting ────────────────────────────────
@@ -230,7 +231,7 @@ export function Decision() {
         <Link to="/lender" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600">See this application as the underwriter <ArrowUpRight className="h-4 w-4" /></Link>
         <DemoHint action="Try scenario 1" onAction={() => reset('healthy')}>This is scenario 3. Use the Demo panel to switch borrowers.</DemoHint>
         <Actions back={false}>
-          <SecondaryButton onClick={() => reset()}><RotateCcw className="h-4 w-4" />Start over</SecondaryButton>
+          <ResetDemo variant="block" />
         </Actions>
       </Screen>
     )
@@ -295,7 +296,7 @@ export function Decision() {
 
 // ── Funding ───────────────────────────────────────────────────────────────────
 export function Funding() {
-  const { state, decision, firstName, patch, reset } = useStore()
+  const { state, decision, firstName, patch } = useStore()
   const offer = decision.offers.find((o) => o.id === state.offer.productId)
   const amount = state.offer.amount
   const t = offerTerms(offer, amount)
@@ -359,7 +360,7 @@ export function Funding() {
         </Card>
         <DemoHint>No money moves and no agreement exists. This is the end of the demo journey.</DemoHint>
         <Actions back={false}>
-          <SecondaryButton onClick={() => reset()}><RotateCcw className="h-4 w-4" />Start a new demo</SecondaryButton>
+          <ResetDemo variant="block" />
           <a href="/" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-ink px-5 text-[15px] font-semibold text-white">About this demo <ArrowUpRight className="h-4 w-4" /></a>
         </Actions>
       </Screen>

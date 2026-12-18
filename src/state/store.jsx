@@ -8,7 +8,18 @@ import { monthsBetween } from '@/lib/format'
 import { SCREENS, screenIndex } from './flow'
 import { identityFields, businessFields } from './fields'
 
+// Demo state persists in localStorage (survives refreshes, closed tabs and restarts)
+// until someone presses "Reset demo".
 const STORAGE_KEY = 'cld-demo-state-v1'
+
+export function clearSavedDemo() {
+  try {
+    localStorage.removeItem(STORAGE_KEY)
+    sessionStorage.removeItem(STORAGE_KEY) // earlier builds stored state per tab
+  } catch {
+    /* ignore */
+  }
+}
 
 export function initialState(scenarioId = DEFAULT_SCENARIO, fast = false, bankMode = 'simulated') {
   return {
@@ -167,6 +178,8 @@ function reducer(state, action) {
         },
       }
     }
+    case 'resetAll':
+      return initialState()
     case 'reset':
       return initialState(action.scenarioId ?? state.scenarioId, state.fast, state.bankMode)
     case 'jump':
@@ -178,7 +191,7 @@ function reducer(state, action) {
 
 function load() {
   try {
-    const raw = sessionStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(STORAGE_KEY) ?? sessionStorage.getItem(STORAGE_KEY)
     if (raw) return { ...initialState(), ...JSON.parse(raw) }
   } catch {
     /* ignore */
@@ -193,7 +206,7 @@ export function StoreProvider({ children }) {
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
     } catch {
       /* ignore */
     }
@@ -213,6 +226,11 @@ export function StoreProvider({ children }) {
       go: (screen) => dispatch({ type: 'go', screen }),
       editField: (section, key, value) => dispatch({ type: 'editField', section, key, value }),
       reset: (scenarioId) => dispatch({ type: 'reset', scenarioId }),
+      // Full wipe: saved state, scenario, settings. Used by the "Reset demo" button.
+      resetDemo: () => {
+        clearSavedDemo()
+        dispatch({ type: 'resetAll' })
+      },
       jump: (screen) => dispatch({ type: 'jump', screen }),
     }),
     [],
