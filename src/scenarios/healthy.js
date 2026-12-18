@@ -48,7 +48,7 @@ export default {
 
   needs: { amount: 250000, purpose: 'equipment', timeline: '30_days', structure: 'term' },
 
-  credit: { score: 768, bureau: 'Synthetic bureau', utilization: 0.18, derogatories: 0, inquiries6mo: 1, businessScore: 80 },
+  credit: { openBankruptcies: 0, score: 768, bureau: 'Synthetic bureau', utilization: 0.18, derogatories: 0, inquiries6mo: 1, businessScore: 80 },
 
   banking: {
     institution: { id: 'first-harbor', name: 'First Harbor Bank' },

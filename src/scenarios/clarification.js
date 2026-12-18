@@ -45,7 +45,7 @@ export default {
 
   needs: { amount: 150000, purpose: 'working_capital', timeline: '30_days', structure: 'unsure' },
 
-  credit: { score: 701, bureau: 'Synthetic bureau', utilization: 0.41, derogatories: 0, inquiries6mo: 3, businessScore: 68 },
+  credit: { openBankruptcies: 0, score: 701, bureau: 'Synthetic bureau', utilization: 0.41, derogatories: 0, inquiries6mo: 3, businessScore: 68 },
 
   banking: {
     institution: { id: 'summit-national', name: 'Summit National Bank' },

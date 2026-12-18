@@ -253,7 +253,7 @@ export default function Landing() {
             { icon: Landmark, title: 'Bank data', body: 'A Plaid-style connection replaces statements: deposits, trends, recurring debt, returned items.', live: true },
             { icon: ScanText, title: 'Document AI', body: 'Classifies uploads, extracts figures with page references, validates against verified data and flags discrepancies.' },
             { icon: Gauge, title: 'Credit', body: 'A soft inquiry with the borrower’s consent. Synthetic profiles only.' },
-            { icon: Scale, title: 'Decision engine', body: 'Deterministic, explainable rules: time in business, revenue, stability, DSCR, existing debt, credit.' },
+            { icon: Scale, title: 'Decision engine', body: 'Deterministic, explainable rules: $750K+ revenue, 6+ months in business, at most one daily-debit loan, no open bankruptcies, then cash flow, DSCR and credit for pricing.' },
           ].map(({ icon: Icon, title, body, live }) => (
             <motion.div key={title} {...fade} className="rounded-2xl border border-slate-200 p-5">
               <div className="flex items-center justify-between gap-2">

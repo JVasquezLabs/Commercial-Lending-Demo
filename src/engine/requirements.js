@@ -1,4 +1,5 @@
 import { money } from '@/lib/format'
+import { RULES } from './underwriting'
 
 export const DOC_TYPES = {
   tax_return_business: { label: 'Business tax return', short: 'Business tax return' },
@@ -21,7 +22,10 @@ export function getRequirements({ scenario, analysis, answers, needs, monthsInBu
   ]
 
   // If the information we already hold rules out an offer, don't make anyone gather paperwork.
-  const knockout = monthsInBusiness < 12 || (analysis && analysis.nsf.count90d >= 4)
+  const knockout =
+    monthsInBusiness < RULES.minMonthsInBusiness ||
+    (analysis && analysis.annualizedRevenue < RULES.minAnnualRevenue) ||
+    (analysis && analysis.lenders.filter((l) => l.cadence === 'daily').length > RULES.maxDailyDebitLoans)
   if (knockout) {
     return {
       required: [],

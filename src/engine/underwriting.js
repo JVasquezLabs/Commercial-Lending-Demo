@@ -5,11 +5,16 @@ import { amortizedPayment, principalForPayment, roundDownTo, money, pct, signedP
 // outcomes explainable in a demo. NOT a validated underwriting policy.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Eligibility knockouts mirror a typical published small-business lending
+// program: $750K+ annualized revenue (trailing 12 months), 6+ months in
+// business, no more than one daily-debit loan, and no open bankruptcies.
+// Everything else (credit, cash flow, returned items) drives pricing and size.
 export const RULES = {
-  minMonthsInBusiness: 12,
+  minMonthsInBusiness: 6,
   preferredMonthsInBusiness: 24,
-  minAnnualRevenue: 120000,
-  preferredAnnualRevenue: 250000,
+  minAnnualRevenue: 750000,
+  preferredAnnualRevenue: 1000000,
+  maxDailyDebitLoans: 1,
   minCredit: 620,
   preferredCredit: 680,
   maxReturnedItems90d: 3,
@@ -61,17 +66,33 @@ export function underwrite({ scenario, analysis, needs, answers, resolutions, mo
   // ── Factors ────────────────────────────────────────────────────────────────
   const factors = []
 
-  factors.push(factor('tib', 'Time in business', tenureLabel(monthsInBusiness), `${RULES.minMonthsInBusiness}+ months required`,
-    status(monthsInBusiness >= RULES.preferredMonthsInBusiness, monthsInBusiness >= RULES.minMonthsInBusiness),
-    monthsInBusiness >= RULES.preferredMonthsInBusiness ? 'Established operating history.' : monthsInBusiness >= RULES.minMonthsInBusiness ? 'Meets the minimum; limited history.' : 'Below the 12-month minimum for this program.'))
-
-  factors.push(factor('revenue', 'Annual revenue (bank-verified)', money(revenue), `${money(RULES.minAnnualRevenue)}+`,
+  factors.push(factor('revenue', 'Annual revenue (bank-verified)', money(revenue), `${money(RULES.minAnnualRevenue)}+ annualized`,
     status(revenue >= RULES.preferredAnnualRevenue, revenue >= RULES.minAnnualRevenue),
-    `Based on ${analysis.monthsOfData} months of deposits from your connected account.`))
+    revenue >= RULES.minAnnualRevenue
+      ? `Annualized from the last ${analysis.monthsOfData} months of deposits.`
+      : `Below the ${money(RULES.minAnnualRevenue)} minimum, annualized from the last ${analysis.monthsOfData} months of deposits.`))
 
-  factors.push(factor('credit', 'Principal credit score (Experian soft pull)', String(credit), `${RULES.minCredit}+`,
-    status(credit >= RULES.preferredCredit, credit >= RULES.minCredit),
-    credit >= RULES.preferredCredit ? 'Strong payment history.' : credit >= RULES.minCredit ? 'Acceptable, priced accordingly.' : `Below the ${RULES.minCredit} minimum. Utilization ${pct(scenario.credit.utilization)}.`))
+  factors.push(factor('tib', 'Time in business', tenureLabel(monthsInBusiness), `${RULES.minMonthsInBusiness}+ months`,
+    status(monthsInBusiness >= RULES.preferredMonthsInBusiness, monthsInBusiness >= RULES.minMonthsInBusiness),
+    monthsInBusiness >= RULES.preferredMonthsInBusiness ? 'Established operating history.' : monthsInBusiness >= RULES.minMonthsInBusiness ? 'Meets the minimum; limited history.' : `Below the ${RULES.minMonthsInBusiness}-month minimum.`))
+
+  const dailyLoans = analysis.lenders.filter((l) => l.cadence === 'daily').length
+  factors.push(factor('daily', 'Daily-debit loans', String(dailyLoans), `No more than ${RULES.maxDailyDebitLoans}`,
+    dailyLoans === 0 ? 'pass' : dailyLoans <= RULES.maxDailyDebitLoans ? 'caution' : 'fail',
+    dailyLoans === 0
+      ? 'No daily-debit loans or cash advances.'
+      : dailyLoans <= RULES.maxDailyDebitLoans
+        ? 'One daily-debit loan on file. Allowed, but it reduces available cash flow.'
+        : 'More than one daily-debit loan (stacking).'))
+
+  const bankruptcies = scenario.credit.openBankruptcies ?? 0
+  factors.push(factor('bankruptcy', 'Open bankruptcies', bankruptcies ? String(bankruptcies) : 'None', 'None',
+    bankruptcies ? 'fail' : 'pass',
+    bankruptcies ? 'Open bankruptcy on the credit file.' : 'None on the principal’s or the business’s credit file.'))
+
+  factors.push(factor('credit', 'Principal credit score (Experian soft pull)', String(credit), `${RULES.preferredCredit}+ for best pricing`,
+    status(credit >= RULES.preferredCredit, true),
+    credit >= RULES.preferredCredit ? 'Strong payment history.' : credit >= RULES.minCredit ? 'Acceptable, priced accordingly.' : `Weaker profile (utilization ${pct(scenario.credit.utilization)}); priced in the highest tier.`))
 
   const stable = analysis.volatility <= 0.25
   factors.push(factor('stability', 'Cash-flow stability', analysis.seasonal ? 'Seasonal' : `${pct(analysis.volatility)} variation`, 'Consistent month to month',
@@ -85,7 +106,7 @@ export function underwrite({ scenario, analysis, needs, answers, resolutions, mo
 
   const nsf = analysis.nsf.count90d
   factors.push(factor('nsf', 'Returned & overdraft items (90 days)', String(nsf), `${RULES.maxReturnedItems90d} or fewer`,
-    status(nsf === 0, nsf <= RULES.maxReturnedItems90d),
+    status(nsf === 0, true),
     nsf === 0 ? 'No returned items.' : nsf <= RULES.maxReturnedItems90d ? 'Isolated occurrence.' : 'Frequent returned items signal cash-flow strain.'))
 
   const dtd = analysis.debtToDeposits
@@ -125,7 +146,7 @@ export function underwrite({ scenario, analysis, needs, answers, resolutions, mo
     })
     .filter(Boolean)
 
-  const knockouts = factors.filter((f) => ['tib', 'revenue', 'credit', 'nsf'].includes(f.id) && f.status === 'fail')
+  const knockouts = factors.filter((f) => ['revenue', 'tib', 'daily', 'bankruptcy'].includes(f.id) && f.status === 'fail')
   const declined = knockouts.length > 0 || paymentCap <= 0 || offers.length === 0
 
   // ── Recommendation ─────────────────────────────────────────────────────────
@@ -159,10 +180,14 @@ export function underwrite({ scenario, analysis, needs, answers, resolutions, mo
   if (declined) {
     const est = new Date(scenario.business.established)
     const eligibleOn = new Date(est.getFullYear(), est.getMonth() + RULES.minMonthsInBusiness, est.getDate())
-    if (factors.find((f) => f.id === 'tib')?.status === 'fail') improvements.push({ title: `Reach 12 months in business`, detail: `You’ll hit this milestone on ${formatDate(eligibleOn.toISOString().slice(0, 10))}.` })
-    if (factors.find((f) => f.id === 'nsf')?.status === 'fail') improvements.push({ title: 'Go 90 days without returned items', detail: 'Keeping a small cushion in checking avoids overdraft and NSF items.' })
-    if (hasMca) improvements.push({ title: 'Finish or pay down the cash advance', detail: 'Daily debits reduce the cash flow available for a new payment.' })
-    if (factors.find((f) => f.id === 'credit')?.status === 'fail') improvements.push({ title: `Raise your credit score above ${RULES.minCredit}`, detail: `Lowering card utilization (now ${pct(scenario.credit.utilization)}) is usually the fastest lever.` })
+    const failed = (id) => factors.find((f) => f.id === id)?.status === 'fail'
+    if (failed('revenue')) improvements.push({ title: `Reach ${money(RULES.minAnnualRevenue)} in annualized revenue`, detail: `Deposits currently annualize to ${money(revenue)}.` })
+    if (failed('tib')) improvements.push({ title: `Reach ${RULES.minMonthsInBusiness} months in business`, detail: `You’ll hit this milestone on ${formatDate(eligibleOn.toISOString().slice(0, 10))}.` })
+    if (failed('daily')) improvements.push({ title: `Pay down to no more than ${RULES.maxDailyDebitLoans} daily-debit loan`, detail: 'Multiple daily debits take too large a share of revenue.' })
+    else if (hasMca) improvements.push({ title: 'Finish or pay down the cash advance', detail: 'Daily debits reduce the cash flow available for a new payment.' })
+    if (failed('bankruptcy')) improvements.push({ title: 'Resolve the open bankruptcy', detail: 'Applications are eligible once it’s discharged or dismissed.' })
+    if (nsf > RULES.maxReturnedItems90d) improvements.push({ title: 'Go 90 days without returned items', detail: 'Keeping a small cushion in checking avoids overdraft and NSF items.' })
+    if (credit < RULES.minCredit) improvements.push({ title: `Raise your credit score above ${RULES.minCredit}`, detail: `Lowering card utilization (now ${pct(scenario.credit.utilization)}) is usually the fastest lever.` })
     if (cads <= 0) improvements.push({ title: 'Show three months of positive cash flow', detail: 'Deposits consistently above regular expenses.' })
   }
   const revisit = new Date(Math.max(

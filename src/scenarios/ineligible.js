@@ -45,7 +45,7 @@ export default {
 
   needs: { amount: 75000, purpose: 'inventory', timeline: 'asap', structure: 'unsure' },
 
-  credit: { score: 596, bureau: 'Synthetic bureau', utilization: 0.87, derogatories: 1, inquiries6mo: 6, businessScore: null },
+  credit: { openBankruptcies: 0, score: 596, bureau: 'Synthetic bureau', utilization: 0.87, derogatories: 1, inquiries6mo: 6, businessScore: null },
 
   banking: {
     institution: { id: 'lone-star', name: 'Lone Star Community Bank' },
