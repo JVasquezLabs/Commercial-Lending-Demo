@@ -11,13 +11,41 @@ import { useStore, useDelay } from '@/state/store'
 import { bankingInsights, cadenceLabel } from '@/engine/banking'
 import { money, money2, compactMoney, signedPct, monthLabel, formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { connectWithPlaid } from '@/services/plaid'
 
 // ── Bank connect ──────────────────────────────────────────────────────────────
 export function Bank() {
   const { state, scenario, firstName, next, patch } = useStore()
   const [open, setOpen] = useState(false)
   const [retrieving, setRetrieving] = useState(false)
+  const [plaidBusy, setPlaidBusy] = useState(false)
+  const [plaidError, setPlaidError] = useState('')
   const b = scenario.banking
+  const live = state.bankMode === 'plaid'
+
+  const connect = async () => {
+    if (!live) return setOpen(true)
+    setPlaidError('')
+    setPlaidBusy(true)
+    try {
+      const res = await connectWithPlaid()
+      const acct = res.accounts.find((a) => a.subtype === 'checking') || res.accounts[0]
+      patch({
+        bank: {
+          institution: res.institutionName,
+          accountMask: acct?.mask || '0000',
+          accountName: acct?.name || 'Checking',
+          live: { accounts: res.accounts, transactions: res.transactions, transactionCount: res.transactionCount },
+        },
+      })
+      setRetrieving(true)
+    } catch (err) {
+      if (!err.cancelled) setPlaidError(`${err.message} Using the simulated connection instead.`)
+      if (!err.cancelled) setOpen(true)
+    } finally {
+      setPlaidBusy(false)
+    }
+  }
 
   if (retrieving) {
     return (
@@ -59,9 +87,16 @@ export function Bank() {
           </div>
         ))}
       </Card>
-      <DemoHint>This opens a simulated Plaid-style connection. You’ll pick a fictional bank and use demo credentials shown on screen.</DemoHint>
+      {live ? (
+        <DemoHint>
+          Live mode: real Plaid Link opens in <span className="font-semibold">Sandbox</span>. Pick any bank and sign in with <span className="font-mono font-semibold">user_good</span> / <span className="font-mono font-semibold">pass_good</span>. If Plaid asks for a code, use <span className="font-mono font-semibold">1234</span>.
+        </DemoHint>
+      ) : (
+        <DemoHint>This opens a simulated Plaid-style connection. You’ll pick a fictional bank and use demo credentials shown on screen.</DemoHint>
+      )}
+      {plaidError && <p className="rounded-xl bg-amber-50 px-3.5 py-2.5 text-sm text-amber-900">{plaidError}</p>}
       <Actions>
-        <PrimaryButton onClick={() => setOpen(true)}>Connect my bank</PrimaryButton>
+        <PrimaryButton loading={plaidBusy} onClick={connect}>Connect my bank</PrimaryButton>
       </Actions>
       <BankLinkModal
         open={open}
@@ -245,6 +280,8 @@ export function BankSummary() {
         From {a.transactionCount.toLocaleString()} transactions in your {state.bank.accountName} (•••• {state.bank.accountMask}). Nothing to type in.
       </ScreenHeader>
 
+      {state.bank.live && <LivePlaidCard live={state.bank.live} institution={state.bank.institution} />}
+
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {kpis.map((k) => (
           <div key={k.label} className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200">
@@ -340,6 +377,39 @@ export function BankSummary() {
         <PrimaryButton onClick={() => next()}>Continue</PrimaryButton>
       </Actions>
     </Screen>
+  )
+}
+
+function LivePlaidCard({ live, institution }) {
+  return (
+    <Card className="space-y-4 border-brand-200">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-ink">Connected through Plaid Sandbox</p>
+          <p className="text-xs text-ink-muted">{institution} · live response from Plaid’s test environment</p>
+        </div>
+        <SourceBadge source="verified" via="Plaid Sandbox" />
+      </div>
+      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+        {live.accounts.slice(0, 4).map((a) => (
+          <li key={`${a.name}-${a.mask}`} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm">
+            <span className="min-w-0">
+              <span className="block truncate font-medium text-ink">{a.name}</span>
+              <span className="block text-xs capitalize text-ink-muted">{a.subtype || a.type} · •••• {a.mask}</span>
+            </span>
+            <span className="shrink-0 font-semibold tabular text-ink">{a.balance == null ? '—' : money(a.balance)}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="flex gap-3 rounded-xl bg-slate-50 p-3.5 text-[13px] leading-relaxed text-ink-soft">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+        <p>
+          <span className="font-semibold text-ink">Why these look like personal accounts: </span>
+          Plaid’s Sandbox only provides consumer-style test banks, not business accounts. The connection above is real; the cash-flow analysis below uses this scenario’s synthetic business history so the story stays consistent.
+          {live.transactionCount ? ` Plaid returned ${live.transactionCount} test transactions.` : ''}
+        </p>
+      </div>
+    </Card>
   )
 }
 
