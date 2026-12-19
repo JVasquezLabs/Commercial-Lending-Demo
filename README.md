@@ -6,25 +6,21 @@ Try it as the borrower at https://lendingdemo.netlify.app/apply, or see the unde
 
 ## How it works
 
-The borrower starts with a phone number, and identity verification (modeled on Prove) fills in their details, so there's nothing to type. Business records come back from a search for them to confirm. A bank connection replaces statements, so revenue and existing debt are calculated, not asked for. Questions only appear when the data raises one, like an unrecognized payment to another lender. Documents are requested only when needed, with the reason shown, and are checked against the bank data.
+The borrower starts with a phone number, and identity verification fills in their details, so there's nothing to type. Business records come back from a search for them to confirm. A bank connection replaces statements, so revenue and existing debt are calculated, not asked for. Questions only appear when the data raises one, like an unrecognized payment to another lender. Documents are requested only when needed, with the reason shown, and are checked against the bank data.
 
-The underwriter sees the same file as it builds, with each data point tagged as verified, extracted from a document, or entered by the borrower, plus the decision factors, offers and an Asset Report.
+The underwriter sees the same file as it builds, with each data point tagged as verified, read from a document, or entered by the borrower, plus the decision factors, offers and an Asset Report.
 
-## What's simulated
+## What's connected
 
-Prove, business data, document extraction (scripted, no model calls), the Experian soft pull and the decision engine all run in the browser.
+Bank data runs through Plaid's Sandbox, the test environment Plaid provides for building integrations before going live. Plaid generates the underwriter's Asset Report, and the borrower's bank step can use Plaid's real connection screen. The test businesses are described in [plaid/README.md](plaid/README.md).
 
-Plaid is real, in Sandbox. With keys set, the lender view generates a Plaid Asset Report and PDF automatically, and the borrower's bank step uses real Plaid Link when "Live Plaid Sandbox" is on in Demo settings (it's simulated otherwise). Plaid returns test profiles built from the scenario data (see `plaid/README.md`), but the cash-flow numbers always come from the scenario itself.
+The other services are built as working stand-ins so the full experience can be shown before any vendor agreements are in place: identity verification modeled on Prove, business records, a credit check modeled on an Experian soft pull, and the decision rules. Document reading uses pre-set results for the sample documents.
 
-## Running it
-
-It's a Vite, React and Tailwind app. The decision rules and scenarios live in the front end, and a small serverless function handles the Plaid Sandbox calls.
+## For developers
 
 ```bash
 npm install
 npm run dev
 ```
 
-Use Node 18 or newer. Running locally gives you the simulated version; the Plaid features run on the deployed site.
-
-To deploy, connect the repo to Netlify and add your Plaid Sandbox credentials in the site settings. Without them the site still runs, fully simulated.
+Use Node 18 or newer. Locally, the bank step runs on its stand-in; Plaid features run on the deployed site once Plaid Sandbox credentials are added in Netlify.
