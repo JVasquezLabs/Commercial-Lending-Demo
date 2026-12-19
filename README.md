@@ -14,17 +14,17 @@ The underwriter sees the same file as it builds, with each data point tagged as 
 
 Prove, business data, document extraction (scripted, no model calls), the Experian soft pull and the decision engine all run in the browser.
 
-Plaid is real, in Sandbox. With keys set, the lender view generates a Plaid Asset Report and PDF automatically, and the borrower's bank step uses real Plaid Link when "Live Plaid Sandbox" is on in Demo settings (it's simulated otherwise). Plaid returns test users built from the scenario data (see `plaid/README.md`), but the cash-flow numbers always come from the scenario itself.
+Plaid is real, in Sandbox. With keys set, the lender view generates a Plaid Asset Report and PDF automatically, and the borrower's bank step uses real Plaid Link when "Live Plaid Sandbox" is on in Demo settings (it's simulated otherwise). Plaid returns test profiles built from the scenario data (see `plaid/README.md`), but the cash-flow numbers always come from the scenario itself.
 
 ## Running it
 
-Vite, React and Tailwind. The rules are plain functions in `src/engine/`, scenarios are in `src/scenarios/`, and the only server code is `netlify/functions/plaid.mjs`, which reads the Plaid credentials from the environment and only calls Plaid's Sandbox.
+It's a Vite, React and Tailwind app. The decision rules and scenarios live in the front end, and a small serverless function handles the Plaid Sandbox calls.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Use Node 18 or newer. `npm run dev` skips the Plaid function, so you get the simulated version; use `netlify dev` to include it.
+Use Node 18 or newer. Running locally gives you the simulated version; the Plaid features run on the deployed site.
 
-To deploy, connect the repo to Netlify. For Plaid, add your Plaid client ID and Sandbox secret as environment variables in Netlify. Without them the site still runs, fully simulated. Vercel can host it via `vercel.json`, but without the Plaid function.
+To deploy, connect the repo to Netlify and add your Plaid Sandbox credentials in the site settings. Without them the site still runs, fully simulated.
