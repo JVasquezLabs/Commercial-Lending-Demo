@@ -18,7 +18,7 @@ Plaid is real, in Sandbox. With keys set, the lender view generates a Plaid Asse
 
 ## Running it
 
-Vite, React and Tailwind. The rules are plain functions in `src/engine/`, scenarios are in `src/scenarios/`, and the only server code is `netlify/functions/plaid.mjs`, which holds the Plaid keys and only calls Plaid's Sandbox.
+Vite, React and Tailwind. The rules are plain functions in `src/engine/`, scenarios are in `src/scenarios/`, and the only server code is `netlify/functions/plaid.mjs`, which reads the Plaid credentials from the environment and only calls Plaid's Sandbox.
 
 ```bash
 npm install
@@ -27,4 +27,4 @@ npm run dev
 
 Use Node 18 or newer. `npm run dev` skips the Plaid function, so you get the simulated version; use `netlify dev` to include it.
 
-To deploy, connect the repo to Netlify. For Plaid, add `P_Client_ID` and `p_SandboxSec` (your Sandbox secret) as environment variables; the names are case-sensitive. Without them the site still runs, fully simulated. Vercel can host it via `vercel.json`, but without the Plaid function.
+To deploy, connect the repo to Netlify. For Plaid, add your Plaid client ID and Sandbox secret as environment variables in Netlify. Without them the site still runs, fully simulated. Vercel can host it via `vercel.json`, but without the Plaid function.

@@ -1,8 +1,6 @@
 // Plaid Sandbox proxy. The only server-side code in the demo.
 //
-// Reads two Netlify environment variables (names as configured in the Netlify UI):
-//   P_Client_ID   — Plaid client ID
-//   p_SandboxSec  — Plaid Sandbox secret
+// Reads the Plaid client ID and Sandbox secret from Netlify environment variables.
 //
 // Always talks to Plaid Sandbox. There is deliberately no production path:
 // this demo must never touch real bank data.

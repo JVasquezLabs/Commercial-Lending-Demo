@@ -4,7 +4,7 @@ I wanted the demo to show what connecting a business bank account through Plaid 
 
 ## Why Sandbox
 
-Bank data is the part of this flow that replaces the most paperwork, so I wanted at least that part to run against a real API instead of a mock. Plaid's Sandbox gives me real Link, real tokens and real Asset Reports, but only ever with test data. The Netlify Function in `netlify/functions/plaid.mjs` only calls `sandbox.plaid.com` and only runs when `P_Client_ID` and `p_SandboxSec` are set; without them the app falls back to its simulated bank connection.
+Bank data is the part of this flow that replaces the most paperwork, so I wanted at least that part to run against a real API instead of a mock. Plaid's Sandbox gives me real Link, real tokens and real Asset Reports, but only ever with test data. The Netlify Function in `netlify/functions/plaid.mjs` only calls `sandbox.plaid.com` and only runs when Plaid Sandbox credentials are configured on the site; without them the app falls back to its simulated bank connection.
 
 ## The three profiles
 
