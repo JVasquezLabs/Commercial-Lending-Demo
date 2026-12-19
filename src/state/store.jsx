@@ -21,12 +21,13 @@ export function clearSavedDemo() {
   }
 }
 
-export function initialState(scenarioId = DEFAULT_SCENARIO, fast = false, bankMode = 'simulated') {
+export function initialState(scenarioId = DEFAULT_SCENARIO, fast = false, bankMode = 'simulated', plaidAnalysis = false) {
   return {
     scenarioId,
     screen: 'overview',
     fast,
     bankMode, // 'simulated' | 'plaid'
+    plaidAnalysis, // analyze Plaid's transactions instead of the scenario's numbers (live mode only)
     assetReport: null, // generated automatically after the bank connects; see services/assetReport.js
     role: 'owner', // applicants are assumed to be owners; ownership is confirmed against the registry
     tcpaConsent: false,
@@ -49,7 +50,8 @@ export function initialState(scenarioId = DEFAULT_SCENARIO, fast = false, bankMo
 export function derive(state) {
   const scenario = getScenario(state.scenarioId)
   const monthsInBusiness = monthsBetween(scenario.business.established)
-  const analysis = state.bank ? analyzeBanking(scenario.banking) : null
+  // Bank analysis comes from Plaid's transactions when that option produced usable data, otherwise from the scenario.
+  const analysis = state.bank ? analyzeBanking(state.bank.plaidBanking || scenario.banking) : null
   const questions = getQuestions(analysis)
   const requirements = state.needs ? getRequirements({ scenario, analysis, answers: state.answers, needs: state.needs, monthsInBusiness }) : null
   const acceptedDocs = Object.values(state.docs)
@@ -148,7 +150,7 @@ function completeScreen(state, id) {
 }
 
 function jumpTo(state, target) {
-  let next = { ...initialState(state.scenarioId, state.fast, state.bankMode) }
+  let next = { ...initialState(state.scenarioId, state.fast, state.bankMode, state.plaidAnalysis) }
   const targetIdx = screenIndex(target)
   for (let i = 0; i < targetIdx; i += 1) next = completeScreen(next, SCREENS[i].id)
   if (!applies(target, next)) {
@@ -181,7 +183,7 @@ function reducer(state, action) {
     case 'resetAll':
       return initialState()
     case 'reset':
-      return initialState(action.scenarioId ?? state.scenarioId, state.fast, state.bankMode)
+      return initialState(action.scenarioId ?? state.scenarioId, state.fast, state.bankMode, state.plaidAnalysis)
     case 'jump':
       return jumpTo(state, action.screen)
     default:

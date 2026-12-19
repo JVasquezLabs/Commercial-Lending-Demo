@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Zap, Landmark, ChevronRight } from 'lucide-react'
+import { Zap, Landmark, ChevronRight, Calculator } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
 import { useStore } from '@/state/store'
@@ -117,12 +117,28 @@ export default function DemoPanel() {
                     <span className="block text-sm font-semibold text-ink">Live Plaid Sandbox</span>
                     <span className="block text-xs text-ink-muted">
                       {plaidAvailable
-                        ? 'The one exception to browser-only: calls Plaid’s Sandbox (test data only) through a server function. Cash-flow analysis still uses the scenario’s synthetic history.'
+                        ? 'Uses Plaid’s real connection screen in Sandbox (test data only).'
                         : 'Not available here. Needs the Netlify deployment with Plaid keys.'}
                     </span>
                   </span>
                 </span>
                 <Switch disabled={!plaidAvailable} checked={plaidAvailable && state.bankMode === 'plaid'} onCheckedChange={(v) => patch({ bankMode: v ? 'plaid' : 'simulated' })} />
+              </label>
+              <label className={cn('flex items-center justify-between gap-4 rounded-xl border border-slate-200 p-3.5', !(plaidAvailable && state.bankMode === 'plaid') && 'opacity-60')}>
+                <span className="flex items-start gap-3">
+                  <Calculator className="mt-0.5 h-4 w-4 text-ink-muted" />
+                  <span>
+                    <span className="block text-sm font-semibold text-ink">Analyze Plaid transactions</span>
+                    <span className="block text-xs text-ink-muted">
+                      Calculates revenue, cash flow and recurring payments from the transactions Plaid returns, instead of the scenario’s built-in numbers. Falls back to the scenario if Plaid doesn’t return enough data. Requires Live Plaid Sandbox.
+                    </span>
+                  </span>
+                </span>
+                <Switch
+                  disabled={!(plaidAvailable && state.bankMode === 'plaid')}
+                  checked={plaidAvailable && state.bankMode === 'plaid' && state.plaidAnalysis}
+                  onCheckedChange={(v) => patch({ plaidAnalysis: v })}
+                />
               </label>
             </section>
 

@@ -37,7 +37,8 @@ export function analyzeBanking(banking) {
   let prev = banking.priorBalance
   const months = banking.months.map((m) => {
     const withdrawals = m.deposits - (m.endBalance - prev)
-    const operatingExpenses = opex.fixed + opex.ratio * m.deposits
+    // Plaid-derived months carry actual expenses; scenario months use the scenario's cost model.
+    const operatingExpenses = m.operatingExpenses ?? opex.fixed + opex.ratio * m.deposits
     prev = m.endBalance
     return { ...m, withdrawals, operatingExpenses, operatingCashFlow: m.deposits - operatingExpenses }
   })
@@ -68,6 +69,7 @@ export function analyzeBanking(banking) {
   const checking = banking.accounts.find((a) => a.type === 'checking') || banking.accounts[0]
 
   return {
+    source: banking.source || 'scenario',
     months,
     monthsOfData: months.length,
     totalDeposits,

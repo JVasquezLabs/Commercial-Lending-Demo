@@ -39,7 +39,7 @@ async function post(action, body) {
  * Opens Plaid Link (Sandbox). After the borrower signs in, loads the scenario's
  * business accounts from its Plaid test user. Rejects if the user exits Link.
  */
-export async function connectWithPlaid({ scenarioId, onStep } = {}) {
+export async function connectWithPlaid({ scenarioId, withTransactions = false, onStep } = {}) {
   const [{ link_token }] = await Promise.all([post('link-token'), loadLinkScript()])
   const { publicToken, metadata } = await new Promise((resolve, reject) => {
     const handler = window.Plaid.create({
@@ -54,7 +54,7 @@ export async function connectWithPlaid({ scenarioId, onStep } = {}) {
   const institutionName = metadata?.institution?.name || 'Plaid Sandbox bank'
   onStep?.('scenario')
   try {
-    const scenario = await post('scenario-accounts', { scenarioId })
+    const scenario = await post('scenario-accounts', { scenarioId, withTransactions })
     return { ...scenario, institutionName }
   } catch {
     // Fall back to whatever Plaid Link connected (generic test accounts).

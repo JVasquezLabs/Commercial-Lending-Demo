@@ -38,6 +38,8 @@ async function plaid(path, body) {
   return data
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
 const mapAccount = (a) => ({
   name: a.name,
   mask: a.mask,
@@ -105,21 +107,46 @@ export default async (req) => {
     // Step 2: load the scenario's synthetic business as a Plaid custom Sandbox
     // user (no Dashboard setup needed) and return its accounts and owners.
     if (action === 'scenario-accounts') {
-      const { scenarioId } = await req.json().catch(() => ({}))
+      const started = Date.now()
+      const { scenarioId, withTransactions } = await req.json().catch(() => ({}))
       const config = PLAID_USERS[scenarioId]
       if (!config) return json(400, { error: 'Unknown scenario.' })
 
       const { public_token } = await plaid('/sandbox/public_token/create', {
         institution_id: 'ins_109508',
-        initial_products: ['identity'],
+        initial_products: withTransactions ? ['identity', 'transactions'] : ['identity'],
         options: { override_username: 'user_custom', override_password: JSON.stringify(config) },
       })
       const { access_token } = await plaid('/item/public_token/exchange', { public_token })
       const identity = await plaid('/identity/get', { access_token })
+
+      // Optional: the test user's transactions, for analyzing cash flow from Plaid's
+      // data instead of the scenario's. Plaid needs a moment to make them available,
+      // so poll briefly and stay well inside the function time limit. Returning none
+      // tells the app to fall back to the scenario numbers.
+      let transactions = []
+      if (withTransactions) {
+        let cursor
+        let hasMore = true
+        while (Date.now() - started < 7500 && (transactions.length === 0 || hasMore)) {
+          const sync = await plaid('/transactions/sync', { access_token, count: 500, ...(cursor && { cursor }) })
+          transactions = transactions.concat(sync.added || [])
+          cursor = sync.next_cursor
+          hasMore = sync.has_more
+          if (transactions.length === 0) await sleep(1000)
+        }
+      }
       await plaid('/item/remove', { access_token }).catch(() => {})
 
       const owners = [...new Set(identity.accounts.flatMap((a) => (a.owners || []).flatMap((o) => o.names || [])))]
-      return json(200, { accounts: identity.accounts.map(mapAccount), owners, scenarioLoaded: true })
+      return json(200, {
+        accounts: identity.accounts.map((a) => ({ ...mapAccount(a), id: a.account_id })),
+        owners,
+        scenarioLoaded: true,
+        ...(withTransactions && {
+          transactions: transactions.map((t) => ({ accountId: t.account_id, date: t.date, name: t.name, amount: t.amount })),
+        }),
+      })
     }
 
     // ── Asset Report (lender view) ───────────────────────────────────────────

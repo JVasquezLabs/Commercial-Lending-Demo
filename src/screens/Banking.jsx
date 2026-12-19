@@ -12,6 +12,7 @@ import { bankingInsights, cadenceLabel } from '@/engine/banking'
 import { money, money2, compactMoney, signedPct, monthLabel, formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { connectWithPlaid } from '@/services/plaid'
+import { bankingFromPlaid } from '@/engine/plaidBanking'
 
 // ── Bank connect ──────────────────────────────────────────────────────────────
 export function Bank() {
@@ -28,14 +29,25 @@ export function Bank() {
     setPlaidError('')
     setPlaidBusy(true)
     try {
-      const res = await connectWithPlaid({ scenarioId: scenario.id })
+      const analyze = !!state.plaidAnalysis
+      const res = await connectWithPlaid({ scenarioId: scenario.id, withTransactions: analyze })
       const acct = res.accounts.find((a) => a.subtype === 'checking') || res.accounts[0]
+      // Optional: build the bank analysis from Plaid's transactions. Null means not
+      // enough data came back, and the app keeps using the scenario's numbers.
+      const plaidBanking = analyze && res.scenarioLoaded ? bankingFromPlaid(res, scenario) : null
       patch({
         bank: {
           institution: res.institutionName,
           accountMask: acct?.mask || '0000',
           accountName: acct?.name || 'Checking',
-          live: { accounts: res.accounts, owners: res.owners || [], scenarioLoaded: !!res.scenarioLoaded },
+          plaidBanking,
+          live: {
+            accounts: res.accounts,
+            owners: res.owners || [],
+            scenarioLoaded: !!res.scenarioLoaded,
+            analysisRequested: analyze,
+            transactionsReturned: res.transactions?.length || 0,
+          },
         },
       })
       setRetrieving(true)
@@ -280,7 +292,7 @@ export function BankSummary() {
         From {a.transactionCount.toLocaleString()} transactions in your {state.bank.accountName} (•••• {state.bank.accountMask}). Nothing to type in.
       </ScreenHeader>
 
-      {state.bank.live && <LivePlaidCard live={state.bank.live} institution={state.bank.institution} scenario={scenario} />}
+      {state.bank.live && <LivePlaidCard live={state.bank.live} institution={state.bank.institution} scenario={scenario} fromPlaid={a.source === 'plaid'} />}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {kpis.map((k) => (
@@ -360,7 +372,7 @@ export function BankSummary() {
         </button>
         {showTx && (
           <ul className="mt-2 divide-y divide-slate-100">
-            {scenario.banking.transactions.map((t, i) => (
+            {(state.bank.plaidBanking || scenario.banking).transactions.map((t, i) => (
               <li key={i} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                 <div className="min-w-0">
                   <p className={cn('truncate font-medium', t.flag === 'lender' ? 'text-amber-700' : t.flag === 'nsf' ? 'text-rose-600' : 'text-ink')}>{t.desc}</p>
@@ -380,7 +392,7 @@ export function BankSummary() {
   )
 }
 
-function LivePlaidCard({ live, institution, scenario }) {
+function LivePlaidCard({ live, institution, scenario, fromPlaid }) {
   const custom = live.scenarioLoaded
   return (
     <Card className="space-y-4 border-brand-200">
@@ -410,7 +422,12 @@ function LivePlaidCard({ live, institution, scenario }) {
         {custom ? (
           <p>
             <span className="font-semibold text-ink">How this works: </span>
-            You signed in through real Plaid Link with Plaid’s generic Sandbox login. We then loaded {scenario.business.dba}’s accounts and owners from a Plaid test user built from this scenario’s synthetic data, so what you see came back from Plaid’s API. The cash-flow analysis below uses the same synthetic history.
+            You signed in through real Plaid Link with Plaid’s generic Sandbox login. We then loaded {scenario.business.dba}’s accounts and owners from a Plaid test user built from this scenario’s synthetic data, so what you see came back from Plaid’s API.{' '}
+            {fromPlaid
+              ? `The analysis below is calculated from the ${live.transactionsReturned} transactions Plaid returned.`
+              : live.analysisRequested
+                ? 'Plaid didn’t return enough transaction history in time, so the analysis below uses the scenario’s numbers.'
+                : 'The cash-flow analysis below uses the same synthetic history.'}
           </p>
         ) : (
           <p>
