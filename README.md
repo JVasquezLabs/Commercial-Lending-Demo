@@ -2,25 +2,42 @@
 
 I built this prototype to explore what a commercial lending experience could look like if we stopped asking borrowers for information we could already get elsewhere. Rather than starting with a long application form, the experience uses available data to determine what questions actually need to be asked.
 
-Try it as the borrower at https://lendingdemo.netlify.app/apply, or see the underwriter's side at https://lendingdemo.netlify.app/lender. Everyone in it is fictional, and the decision rules are illustrative, not a credit policy.
+- [Borrower experience](https://lendingdemo.netlify.app/apply)
+- [Underwriter experience](https://lendingdemo.netlify.app/lender)
 
-## How it works
+All businesses and financial data in this demo are fictional, and the lending decisions are illustrative.
 
-The borrower starts with a phone number, and identity verification fills in their details, so there's nothing to type. Business records come back from a search for them to confirm. A bank connection replaces statements, so revenue and existing debt are calculated, not asked for. Questions only appear when the data raises one, like an unrecognized payment to another lender. Documents are requested only when needed, with the reason shown, and are checked against the bank data.
+## The borrower experience
 
-The underwriter sees the same file as it builds, with each data point tagged as verified, read from a document, or entered by the borrower, plus the decision factors, offers and an Asset Report.
+I wanted to challenge the assumption that every borrower needs to complete the same application and provide the same documents.
 
-## What's connected
+The application starts with a phone number. From there, identity verification, business records, and banking data are used to populate the application. Instead of asking borrowers to report their revenue and existing debt, the experience analyzes their bank transactions and asks follow-up questions when something needs clarification.
 
-Bank data runs through Plaid's Sandbox, the test environment Plaid provides for building integrations before going live. Plaid generates the underwriter's Asset Report, and the borrower's bank step can use Plaid's real connection screen. The test businesses are described in [plaid/README.md](plaid/README.md).
+Document requirements are determined by what we already know about the business and what we still need to verify.
 
-The other services are built as working stand-ins so the full experience can be shown before any vendor agreements are in place: identity verification modeled on Prove, business records, a credit check modeled on an Experian soft pull, and the decision rules. Document reading uses pre-set results for the sample documents.
+The goal is to reduce friction without sacrificing the information lenders need to make a decision.
 
-## For developers
+## The underwriter experience
+
+On the lender side, I wanted to give underwriters a clear picture of what we know, where the information came from, and what still needs to be verified.
+
+Each data point is labeled by its source, allowing underwriters to distinguish between information obtained through an integration, extracted from a document, or provided by the borrower.
+
+The idea isn't simply to automate underwriting. It's to reduce the time underwriters spend gathering and reconciling information so they can focus on exceptions and decisions that require their judgment.
+
+## What's real and what's simulated
+
+The prototype integrates with Plaid Sandbox to demonstrate bank connectivity and generate asset reports using synthetic financial data.
+
+Identity verification, business records, credit checks, and AI document extraction are simulated to demonstrate how these capabilities could work together in a commercial lending experience.
+
+## Running locally
+
+The prototype is built with React, Vite, and Tailwind CSS and deployed on Netlify.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Use Node 18 or newer. Locally, the bank step runs on its stand-in; Plaid features run on the deployed site once Plaid Sandbox credentials are added in Netlify.
+The Plaid Sandbox integration requires credentials configured in Netlify. See the [plaid/README.md](plaid/README.md) for additional details.
